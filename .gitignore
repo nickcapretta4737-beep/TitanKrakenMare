@@ -1,0 +1,36 @@
+# Build products and local files
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/node_modules/
+**/__pycache__/
+/dist/
+/outputs/
+*.user
+*.log
+*.pdb
+*.dll
+*.exe
+*.zip
+.env*
+/Art-prompt.txt
+
+# The test harness extracts these from runtime sources.
+/qa/Contracts/Extracted.cs
+/qa/Hunters/Extracted.cs
+/qa/Routing/Extracted.cs
+/qa/Weapons/Methods.cs
+/qa/Weather/Probe.cs
+/qa/Weather/SphereProbe.cs
+/qa/Models/weapons.json
+
+# Installed assets and media are distributed through Steam.
+*.png
+*.jpg
+*.ogg
+*.wav
+*.dat
+*.mesh
+*.bundle
+*.assetbundle

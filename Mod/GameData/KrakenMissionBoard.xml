@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <ElectronicsPrinterRecipes>
+    <RecipeData>
+      <PrefabName>ItemKrakenLabKit</PrefabName>
+      <Recipe>
+        <Time>40</Time>
+        <Energy>4000</Energy>
+        <Steel>8</Steel>
+        <Copper>4</Copper>
+        <Silicon>4</Silicon>
+        <Gold>2</Gold>
+      </Recipe>
+    </RecipeData>
+    <RecipeData>
+      <PrefabName>ItemKrakenMissionBoard</PrefabName>
+      <Recipe>
+        <Time>5</Time>
+        <Energy>500</Energy>
+        <Iron>2</Iron>
+        <Copper>1</Copper>
+        <Silicon>1</Silicon>
+      </Recipe>
+    </RecipeData>
+    <RecipeData>
+      <PrefabName>ItemKrakenPickupGrenade</PrefabName>
+      <Recipe>
+        <Time>5</Time>
+        <Energy>500</Energy>
+        <Iron>2</Iron>
+        <Copper>1</Copper>
+        <Silicon>1</Silicon>
+      </Recipe>
+    </RecipeData>
+    <RecipeData>
+      <PrefabName>ItemKrakenSurveyBeacon</PrefabName>
+      <Recipe>
+        <Time>5</Time>
+        <Energy>500</Energy>
+        <Iron>2</Iron>
+        <Copper>1</Copper>
+        <Silicon>2</Silicon>
+      </Recipe>
+    </RecipeData>
+  </ElectronicsPrinterRecipes>
+</GameData>

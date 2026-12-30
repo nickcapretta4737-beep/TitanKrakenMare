@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <NoWarn>CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../runtime/Wayfarer.cs;../../runtime/WayfarerState.cs" />
+    <Compile Include="../../runtime/WayfarerRadio.cs" />
+    <Compile Include="../../runtime/WeatherRelay.cs" />
+    <None Include="../../Mod/Audio/Radio/Wayfarer*.wav" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

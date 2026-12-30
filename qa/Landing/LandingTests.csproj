@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <OutputType>Exe</OutputType>
+  <TargetFramework>net10.0</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <NuGetAudit>false</NuGetAudit>
+  <GamePath>$(MSBuildProgramFiles32)\Steam\steamapps\common\Stationeers</GamePath>
+  <Managed>$(GamePath)\rocketstation_Data\Managed</Managed>
+  <NoWarn>CS0649</NoWarn>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Include="../../runtime/Landing.cs"/>
+  <Compile Include="../../runtime/LanderSalvage.cs"/>
+  <Compile Include="../../runtime/Front.cs"/>
+  <Compile Include="../../runtime/LooseWear.cs"/>
+  <Compile Include="../../runtime/EquinoxWear.cs"/>
+  <Reference Include="$(Managed)\Assembly-CSharp.dll"/>
+  <Reference Include="$(Managed)\UnityEngine.CoreModule.dll"/>
+  <Reference Include="$(GamePath)\BepInEx\core\0Harmony.dll"/>
+</ItemGroup>
+</Project>

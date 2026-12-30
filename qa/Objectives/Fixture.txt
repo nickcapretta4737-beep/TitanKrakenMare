@@ -1,0 +1,185 @@
+using System;
+using System.Collections.Generic;
+class Plant {
+ public static List<Plant> AllPlants=new();
+ public bool live=true,IsMature=true,IsSeeding=true;
+ public int HarvestQuantity=1,SeedQuantity=1;
+ public string PrefabName="ItemWheat";
+}
+struct Vector3(float east,float altitude=0,float north=0) {
+ public float X=east,y=altitude,Z=north;
+ public float x=>X;
+ public float z=>Z;
+ public float sqrMagnitude=>X*X+y*y+Z*Z;
+ public static Vector3 operator -(Vector3 a,Vector3 b)=>new(a.X-b.X,a.y-b.y,a.Z-b.Z);
+}
+static class MissionControl { public const int ReserveJob=51; }
+static class GameManager { public static bool RunSimulation=true; }
+static class NetworkManager { public static bool IsClient=false; }
+static class Titan { public static int Rise; public static bool IsWorld(string id)=>id=="Titan"; }
+static class Mathf { public static float Min(float a,float b)=>MathF.Min(a,b); }
+// Separate the shore, old HQ and terminal so no site can mask another's boundary.
+record Site(int X,int Deck,int Z);
+static class SitesHeadquarters { public static Site Legacy=new(-600,10,0); }
+static class SitesPlan { public static Site[] Locations={null,new(600,10,0)}; }
+static class BlackwaterMission { public static string Address="X 600, Z 0"; }
+static class WorldManager {
+ public static string CurrentWorldId="Titan";
+ public static bool HasGravityAtHeight(float y)=>y<1500;
+}
+static class TitanBasins {
+ public record Mix(double Cobalt);
+ public record Profile(Mix ReagentAction);
+ public static Profile At(Vector3 p)=>p.X switch {
+   -1=>null, -2=>new(null), _=>new(new Mix(p.X>=700 && p.Z>=700 || p.X==16 && p.Z==24 ? .6 : 0))
+ };
+}
+class GridController {
+ public static GridController World=new();
+ public GridController RoomController=>this;
+ public object GetRoom(int indoors)=>indoors==0?null:this;
+}
+class Thing {
+ public bool IsStructureCompleted=true,IsBeingDestroyed=false,IsBroken=false,IsCursor=false;
+ public bool OnOff=true,Powered=true,HasOnOffState=true;
+ public int Error=0, GridPosition=0;
+ public GridController GridController=GridController.World;
+ public string PrefabName="ItemBatteryCellLarge";
+ public Vector3 Position=new(100);
+ public static implicit operator bool(Thing t)=>t!=null;
+}
+class Device:Thing {}
+class WeatherStation:Device {
+ public WeatherStation(){PrefabName="StructureWeatherStation";}
+}
+class Battery:Device {
+ public float PowerMaximum=3600000, PowerRatio=.9f;
+ public Battery(){PrefabName="StructureBattery";}
+}
+class DeepMiner:Device {
+ public bool Blocked=false;
+ public bool CanMine()=>!Blocked;
+ public float Rpm=1;
+}
+class Centrifuge:Device {}
+class CombustionCentrifuge:Device {}
+// Unrelated types also referenced by the production device matcher.
+class SolarPanel:Device { public Net PowerCableNetwork=new(); public float GenerationRate=0; }
+class GrowLight:Device {}
+class Autolathe:Device {}
+class ElectronicsPrinter:Device {}
+class ArcFurnace:Device {}
+class Recycler:Device {}
+class Computer:Device {}
+class GasSensor:Device {}
+class AirConditioner:Device {}
+class SecurityPrinter:Device {}
+static class OcclusionManager {
+ public static class AllThings {
+  public static List<Thing> Items=new();
+  public static int Scans;
+  public static IEnumerable<Thing> Active(){Scans++;return Items;}
+ }
+}
+class Net {
+ public bool BeingDestroyed=false,Valid=true;
+ public double CurrentLoad=1;
+ public List<Battery> BatteryList=new();
+ public bool IsNetworkValid()=>Valid;
+}
+class WindTurbineGenerator:Device {
+ public Net PowerCableNetwork=new();
+ public double Rate=1;
+ public double CalculateGenerationRate()=>Rate;
+}
+class StationGoals {
+ public static bool Planted(Plant plant)=>plant.live;
+ /* surface */
+ /* online */
+ /* matches */
+ /* turbine */
+}
+public class QA09 {
+ /* grid */
+ /* check */
+ /* weather */
+ /* reserve */
+ /* mine */
+ static void Verify(int job,bool pass,string status,params Thing[] items){
+  OcclusionManager.AllThings.Items=new(items);
+  OcclusionManager.AllThings.Scans=0;
+  bool result=Check(job,new Vector3(0),out string note);
+  if(result!=pass || !note.Contains(status) || note.Length>(job==12?160:80) || OcclusionManager.AllThings.Scans!=(NetworkManager.IsClient?0:1))
+   throw new Exception("Job "+job+" expected "+pass+" / "+status+" got "+result+" / "+note+" scans "+OcclusionManager.AllThings.Scans);
+ }
+ public static void Run() {
+  var ws=new WeatherStation();
+  var bank=new Battery();
+  Verify(2,true,"online",ws);
+  Verify(2,true,"online",new WeatherStation{Position=new(-60,0,80)});
+  Verify(2,false,"100 m",bank,new WeatherStation{Powered=false},new WeatherStation{GridPosition=1},
+   new WeatherStation{IsBroken=true},new WeatherStation{OnOff=false},new WeatherStation{Position=new(-100.01f)},
+   new WeatherStation{GridController=new()},new WeatherStation{IsStructureCompleted=false},new WeatherStation{Error=1},
+   new WeatherStation{IsCursor=true},new WeatherStation{IsBeingDestroyed=true},new WeatherStation{PrefabName="RocketWeather"});
+
+  Verify(51,true,"90% / 90%",bank);
+  Verify(51,true,"90% / 90%",new Battery{PrefabName="StructureBatteryLarge",OnOff=false,Powered=false});
+  Verify(51,true,"95% / 90%",new Battery{PowerRatio=.5f},new Battery{PowerRatio=.95f});
+  Verify(51,false,"missing within 100 m",ws,new Thing(),new Thing{PrefabName="ItemKrakenWirelessCellXL"},
+   new Thing{PrefabName="StructureAreaPowerControl"},new Battery{PrefabName="StructureBatterySmall"},
+   new Battery{PrefabName="StructureBatteryMedium"},new Battery{Position=new(100.01f)},
+   new Battery{GridController=new()},new Battery{IsCursor=true},new Battery{IsBeingDestroyed=true});
+  Verify(51,false,"89% / 90%",new Battery{PowerRatio=.89f},new Battery{PowerRatio=.89999f},new Battery{PowerRatio=.4f});
+  Verify(51,false,"0% / 90%",new Battery{PowerRatio=0});
+  Verify(51,false,"repair",new Battery{IsBroken=true},new Battery{IsStructureCompleted=false},
+   new Battery{PowerMaximum=0},new Battery{PowerRatio=float.NaN},new Battery{PowerRatio=1.1f},new Battery{Error=1});
+
+  var local=new WindTurbineGenerator{Position=new(60,80,0)};
+  var shore=new WindTurbineGenerator{Position=new(700,10)};
+  var old=new WindTurbineGenerator{Position=new(-700,10)};
+  Verify(12,true,"Both turbines",local,new WindTurbineGenerator{Position=new(-100)});
+  Verify(12,true,"Both turbines",local,shore);
+  Verify(12,false,"Wind 1/2",local,old,new WindTurbineGenerator{Position=new(700.01f,10)},
+   new WindTurbineGenerator{Position=new(60,80.01f)});
+  BlackwaterMission.Address="X -600, Z 0";
+  Verify(12,true,"Both turbines",local,old);
+  Verify(12,false,"Wind 1/2",local,shore,new WindTurbineGenerator{Position=new(-700.01f,10)});
+  Titan.Rise=20;
+  Verify(12,false,"Wind 1/2",local,old);
+  Verify(12,true,"Both turbines",local,new WindTurbineGenerator{Position=new(-700,30)});
+  Titan.Rise=0;
+  var island=new Vector3(720,0,704);
+  var miner=new DeepMiner{Position=island};
+  var mill=new Centrifuge();
+  Verify(13,true,"Cobalt",miner,mill);
+  Verify(13,true,"Cobalt",new CombustionCentrifuge(),new DeepMiner(),new DeepMiner{Position=new(740,0,800)});
+  Verify(13,true,"Cobalt",new DeepMiner{Position=new(16,0,24)},mill);
+  Verify(13,false,"HQ shore at X 16 Z 24");
+  Verify(13,false,"Start a Centrifuge",new DeepMiner());
+  Verify(13,false,"Wrong basin",mill,new DeepMiner(),new DeepMiner{Position=new(-1)},new DeepMiner{Position=new(-2)});
+  Verify(13,false,"Run a Deep Miner",mill,new DeepMiner{Position=island,Rpm=0},new DeepMiner{Position=island,Blocked=true},
+   new DeepMiner{Position=island,Powered=false},new DeepMiner{Position=island,GridController=new()},
+   new DeepMiner{Position=island,IsBeingDestroyed=true},new DeepMiner{Position=new(720,1800,704)});
+  Verify(13,false,"switch on a Centrifuge",miner,new Centrifuge{Powered=false},new Centrifuge{Error=1},
+   new Centrifuge{IsCursor=true},new Centrifuge{GridController=new()},new Centrifuge{Position=new(0,1800)},
+   new CombustionCentrifuge{IsBroken=true},new CombustionCentrifuge{OnOff=false},new CombustionCentrifuge{IsStructureCompleted=false});
+  NetworkManager.IsClient=true;
+  foreach(int job in new[]{2,12,13,51})Verify(job,false,"Check in",ws,bank,miner,mill);
+  NetworkManager.IsClient=false;
+
+  for(int a=0;a<32;a++)for(int b=0;b<32;b++) {
+   Plant.AllPlants.Clear();
+   foreach(int k in new[]{a,b})Plant.AllPlants.Add(new Plant {live=(k&1)>0, IsMature=(k&2)>0,IsSeeding=(k&4)>0,HarvestQuantity=(k&8),SeedQuantity=(k&16)});
+   if(Crops(true,out string note)!=(a==31 || b==31) || note.Length>200)throw new Exception(note);
+  }
+  for(int k=0;k<512;k++) {
+   var t=new WindTurbineGenerator {Position=new(0,(k&1)>0?0:1800), IsStructureCompleted=(k&2)>0, IsBroken=(k&4)==0, Error=(k&8)==0?1:0, Rate=(k&16)};
+   var net=t.PowerCableNetwork;
+   net.Valid=(k&32)>0;net.BeingDestroyed=(k&64)==0;
+   net.CurrentLoad=k&128;
+   if((k&256)>0)net.BatteryList.Add(new Battery());
+   if((StationGoals.TurbineIssue(t)==null)!=((k&127)==127 && k>127))throw new Exception("turbine "+k);
+  }
+ }
+ /* crops */
+}

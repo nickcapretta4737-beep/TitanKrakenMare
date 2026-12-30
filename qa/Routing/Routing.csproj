@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <NuGetAudit>false</NuGetAudit>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../runtime/AlienHunter.cs;../../runtime/AlienPacks.cs;../../runtime/AlienRules.cs;../../runtime/AlienRoute.cs" />
+    <Compile Include="../../runtime/AlienTracking.cs;../../runtime/AlienWithdrawal.cs;../../runtime/AlienNoise.cs" />
+    <Compile Include="../../runtime/AlienApproach.cs;../../runtime/LightningFrameProtection.cs" />
+    <Compile Include="../../runtime/RifthawkHunt.cs" />
+  </ItemGroup>
+</Project>

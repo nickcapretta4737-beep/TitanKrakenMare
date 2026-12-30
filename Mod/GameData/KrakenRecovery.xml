@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <WorldObjective Id="KrakenMareRecovery">
+    <Name Value="Orbital Control • Blackwater" />
+    <Objective Id="KrakenRestoreBlackwater" />
+    <Objective Id="KrakenMissionComputer" />
+    <Objective Id="KrakenCarbonHarvest" />
+  </WorldObjective>
+  <Objective Id="KrakenRestoreBlackwater" Expand="true">
+    <Name Value="Crew shelter" />
+    <Info Value="Seal a room for the crew. Humans need 16 kPa oxygen at -10 to 50 °C. Zrilians need 16 kPa methane at -20 to 80 °C. Keep them in separate rooms with at least 20 kPa total pressure and remove toxins. Robot-only crews need a powered battery charger in a dry, sealed room." />
+    <Room MinSize="1" />
+  </Objective>
+  <Objective Id="KrakenMissionComputer" Expand="true">
+    <Name Value="Mission computer" />
+    <Info Value="Habitat secure. Find the computer kit and Titan Mission Motherboard in your starting supplies or print replacements. Build the computer, install the board, connect power, switch it on and unlock it. Select Missions on the screen within 4 m, then Check in." />
+    <Trigger>
+      <ObjectiveComplete Id="KrakenRestoreBlackwater" />
+    </Trigger>
+    <Prefab Id="ItemKrakenMissionBoard" />
+  </Objective>
+  <Objective Id="KrakenCarbonHarvest" Expand="true">
+    <Name Value="The first harvest" />
+    <Info Value="Keep one hay and one charcoal at the same time. Grow switchgrass in a warm, lit greenhouse with water and CO2. Reserve some hay and send the rest through a Recycler, a Centrifuge and an Arc Furnace." />
+    <Trigger>
+      <ObjectiveComplete Id="KrakenMissionComputer" />
+    </Trigger>
+    <Prefab Id="ItemCropHay"><Quantity Value="1" Compare="EqualOrGreater" /></Prefab>
+    <Prefab Id="ItemCharcoal"><Quantity Value="1" Compare="EqualOrGreater" /></Prefab>
+  </Objective>
+</GameData>

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <WorldSettings>
+    <World Id="KrakenMare" Priority="12" Hidden="true">
+      <Name Key="KrakenMareName" />
+      <Description Key="KrakenMareDescription" />
+      <ShortDescription Key="KrakenMareShortDescription" />
+      <Rating Key="WorldRatingExtreme" Color="Red" />
+      <PreviewButton Path="GameData/Worlds/KrakenMare/Textures/WorldPreview.png" Format="RGB24" />
+      <AmbienceSound>loulan</AmbienceSound>
+      <StartCondition Id="KrakenMareStandard" IsDefault="true" />
+      <StartCondition Id="KrakenMareStandardFree" />
+      <StartCondition Id="KrakenMareBrutal" />
+      <StartCondition Id="KrakenMareBrutalFree" />
+      <StartCondition Id="KrakenMareStandardCommunity" />
+      <StartCondition Id="KrakenMareStandardCommunityFree" />
+      <StartCondition Id="KrakenMareBrutalCommunity" />
+      <StartCondition Id="KrakenMareBrutalCommunityFree" />
+      <StartLocation Id="KrakenMareLanding">
+        <Name Key="KrakenMareLandingName" />
+        <Description Key="KrakenMareLandingDescription" />
+        <Position x="0" y="0" />
+        <SpawnRadius Value="12" />
+      </StartLocation>
+      <StartLocation Id="KrakenMareRidge">
+        <Name Key="KrakenMareRidgeName" />
+        <Description Key="KrakenMareRidgeDescription" />
+        <Position x="-736" y="-532" />
+        <SpawnRadius Value="12" />
+      </StartLocation>
+      <StartLocation Id="KrakenMareKnife">
+        <Name Key="KrakenMareKnifeName" />
+        <Description Key="KrakenMareKnifeDescription" />
+        <Position x="720" y="704" />
+        <SpawnRadius Value="12" />
+      </StartLocation>
+      <WorldObjective Id="KrakenMareRecovery" />
+      <WorldObjective Id="ManufacturingBasics" />
+      <WorldObjective Id="Stations" />
+      <WorldObjective Id="Trading" />
+      <WorldObjective Id="Concepts" />
+      <SpaceMap Id="KrakenMareSpaceMap" />
+      <Gravity>-1.354293</Gravity>
+      <GlobalAtmosphere>
+        <Temperature>
+          <Key Time="0" Value="93.15" InTangent="0" OutTangent="0" />
+          <Key Time="75" Value="93.15" InTangent="0" OutTangent="0" />
+          <Key Time="90" Value="89" InTangent="-0.41" OutTangent="-0.41" />
+          <Key Time="103" Value="84.15" InTangent="0" OutTangent="0" />
+          <Key Time="180" Value="84.15" InTangent="0" OutTangent="0" />
+        </Temperature>
+        <Gas>
+          <Gas Type="Nitrogen" Quantity="1419.82008" />
+          <Gas Type="Volatiles" Quantity="85.15906" />
+          <Gas Type="Hydrogen" Quantity="2.25935276" />
+          <Gas Type="Helium" Quantity="0.00150724" />
+        </Gas>
+      </GlobalAtmosphere>
+      <SkyBoxMaterialName>EuropaSky</SkyBoxMaterialName>
+      <SetSunInSkybox>false</SetSunInSkybox>
+      <SunPrefabName>MimasSun</SunPrefabName>
+      <MaxSunIntensity>0.55</MaxSunIntensity>
+      <Skybox />
+      <CelestialConstants BodyScale="1">
+        <TimeOffset Minutes="26" Seconds="0" />
+      </CelestialConstants>
+      <PlayableBody Id="Titan" Latitude="73" Longitude="0" />
+      <CelestialBodies>
+        <AtmosphericBody Id="Saturn" RadiusKm="58232">
+          <FixedRotation x="0.466" y="0.884" z="0" />
+        <Texture Path="Textures/saturn_diffuse.png" Format="DXT1" /><Ring /></AtmosphericBody>
+        <RockyBody Id="Titan" Parent="Saturn" RadiusKm="2574.76">
+          <SynodicRotation x="0.00607" y="0.999982" z="0" Days="15.945" />
+          <Texture Path="GameData/Worlds/KrakenMare/Textures/KrakenGlobe.png" Format="DXT1" />
+        </RockyBody>
+        <RockyBody Id="Mimas" Parent="Saturn" RadiusKm="198.2" />
+        <RockyBody Id="Enceladus" Parent="Saturn" RadiusKm="252.1" />
+        <RockyBody Id="Dione" Parent="Saturn" RadiusKm="561.4" />
+        <RockyBody Id="Rhea" Parent="Saturn" RadiusKm="763.8" />
+      </CelestialBodies>
+      <Stars>
+        <Star FadeHeight="480" />
+        <Star FadeHeight="480" />
+      </Stars>
+      <AmbientLighting>
+        <Sky r="0.25" g="0.19" b="0.125" />
+        <Equator r="0.18" g="0.135" b="0.095" />
+        <Ground r="0.08" g="0.069" b="0.065" />
+      </AmbientLighting>
+      <AtmosphericScattering>false</AtmosphericScattering>
+      <Minables Id="KrakenMareShoreDeposits" OreDensity="2.5">
+        <Surface Value="true" />
+      </Minables>
+      <!-- As on Vulcan, each 32 m cluster receives exactly one density setting. -->
+      <Minables Id="KrakenMareShelfDeposits" OreDensity="1">
+        <Surface Value="false" />
+      </Minables>
+      <RegionSet Id="KrakenMareDeepRegions">
+        <Texture Path="GameData/Worlds/KrakenMare/Textures/DeepRegions.png" Format="RGB24" LoadType="OnRequest" />
+        <Region Id="KrakenMareIronBasin" R="214" G="93" B="22">
+          <Name Value="Iron Basin" />
+        </Region>
+        <Region Id="KrakenMareSulphideBasin" R="43" G="166" B="125">
+          <Name Value="Sulphide Basin" />
+        </Region>
+        <Region Id="KrakenMareDenseBasin" R="120" G="102" B="192">
+          <Name Value="Dense Basin" />
+        </Region>
+        <Region Id="KrakenMareCobaltBasin" R="38" G="109" B="220">
+          <Name Value="Cobalt Basin" />
+        </Region>
+      </RegionSet>
+      <DeepMinables Id="KrakenMareIronBeds">
+        <Region Id="KrakenMareIronBasin" />
+      </DeepMinables>
+      <DeepMinables Id="KrakenMareSulphideBeds">
+        <Region Id="KrakenMareSulphideBasin" />
+      </DeepMinables>
+      <DeepMinables Id="KrakenMareDenseBeds">
+        <Region Id="KrakenMareDenseBasin" />
+      </DeepMinables>
+      <DeepMinables Id="KrakenMareCobaltBeds">
+        <Region Id="KrakenMareCobaltBasin" />
+      </DeepMinables>
+      <DeepMinablesRegionData>
+        <RegionSet Id="KrakenMareDeepRegions" />
+      </DeepMinablesRegionData>
+      <RegionSet Id="KrakenMarePlayableBounds">
+        <Texture Path="GameData/Worlds/KrakenMare/Textures/PlayableBounds.png" Format="RGB24" LoadType="OnRequest" />
+        <Region Id="KrakenMareSurveyArea" R="0" G="255" B="0" />
+        <Region Id="KrakenMareBoundaryWarning" R="0" G="0" B="255" />
+        <Region Id="KrakenMareBeyondSurvey" R="255" G="0" B="0" />
+      </RegionSet>
+      <PlayableArea Id="KrakenMareLeavingArea" Rule="Warning">
+        <Region Id="KrakenMareBoundaryWarning" />
+      </PlayableArea>
+      <PlayableArea Id="KrakenMareInvalidArea" Rule="Invalid">
+        <Region Id="KrakenMareBeyondSurvey" />
+      </PlayableArea>
+      <GeographicRegionData>
+        <DefaultRegionName Value="Kraken Mare" />
+        <RegionSet Id="KrakenMareDeepRegions" />
+      </GeographicRegionData>
+      <TerrainSettings Path="GameData/Worlds/KrakenMare/Terrain" WorldSize="4096">
+        <Curvature Value="0.0000001942" />
+        <MiniMap Path="GameData/Worlds/KrakenMare/Textures/Minimap.png" Format="DXT1" LoadType="OnRequest" />
+        <MaterialSettings>
+          <Macro>
+            <MacroTextureBlend Value="0.96" />
+            <Albedo Path="GameData/Worlds/KrakenMare/Textures/ShelfMacro.png" Format="BC7" LoadType="OnRequest" />
+            <Normal Path="GameData/Worlds/KrakenMare/Textures/ShelfNormal.png" LoadType="OnRequest" Value="0.28" />
+          </Macro>
+          <!-- Grain and sand ripples use native normal maps. Terrain displacement stays disabled. -->
+          <Detail UVScale="0.58" DetailFadeStart="46" DetailFadeEnd="132" FractalDepthScale="0" LodMin="2" MipmapBias="-0.22" BlendSharpness="14">
+            <GroupOne>
+              <Albedo Path="GameData/Worlds/KrakenMare/Textures/Shale.png" Format="DXT1" LoadType="OnRequest" />
+              <Normal Path="GameData/Worlds/KrakenMare/Textures/GrainNormal.png" LoadType="OnRequest" Value="0.52" />
+              <Roughness Path="GameData/Worlds/KrakenMare/Textures/GrainRoughness.png" Format="BC4" LoadType="OnRequest" Value="0.40" />
+              <Displacement Path="GameData/Worlds/KrakenMare/Textures/GrainHeight.png" Format="BC4" LoadType="OnRequest" Value="0" />
+            </GroupOne>
+            <GroupTwo>
+              <Albedo Path="GameData/Worlds/KrakenMare/Textures/Silt.png" Format="DXT1" LoadType="OnRequest" />
+              <Normal Path="GameData/Worlds/KrakenMare/Textures/SiltNormal.png" LoadType="OnRequest" Value="0.39" />
+              <Roughness Path="GameData/Worlds/KrakenMare/Textures/SiltRoughness.png" Format="BC4" LoadType="OnRequest" Value="0.34" />
+              <Displacement Path="GameData/Worlds/KrakenMare/Textures/GrainHeight.png" Format="BC4" LoadType="OnRequest" Value="0" />
+            </GroupTwo>
+          </Detail>
+        </MaterialSettings>
+      </TerrainSettings>
+    </World>
+    <World Id="KrakenMareDeep" Priority="12" Hidden="false">
+      <Name Key="KrakenMareName" />
+      <Description Key="KrakenMareDescription" />
+      <ShortDescription Key="KrakenMareShortDescription" />
+      <Rating Key="WorldRatingExtreme" Color="Red" />
+      <PreviewButton Path="GameData/Worlds/KrakenMare/Textures/WorldPreview.png" Format="RGB24" />
+      <AmbienceSound>loulan</AmbienceSound>
+      <StartCondition Id="KrakenMareStandard" IsDefault="true" />
+      <StartCondition Id="KrakenMareStandardFree" />
+      <StartCondition Id="KrakenMareBrutal" />
+      <StartCondition Id="KrakenMareBrutalFree" />
+      <StartCondition Id="KrakenMareStandardCommunity" />
+      <StartCondition Id="KrakenMareStandardCommunityFree" />
+      <StartCondition Id="KrakenMareBrutalCommunity" />
+      <StartCondition Id="KrakenMareBrutalCommunityFree" />
+      <StartLocation Id="KrakenMareLanding">
+        <Name Key="KrakenMareLandingName" />
+        <Description Key="KrakenMareLandingDescription" />
+        <Position x="0" y="0" />
+        <SpawnRadius Value="12" />
+      </StartLocation>
+      <StartLocation Id="KrakenMareRidge">
+        <Name Key="KrakenMareRidgeName" />
+        <Description Key="KrakenMareRidgeDescription" />
+        <Position x="-736" y="-532" />
+        <SpawnRadius Value="12" />
+      </StartLocation>
+      <StartLocation Id="KrakenMareKnife">
+        <Name Key="KrakenMareKnifeName" />
+        <Description Key="KrakenMareKnifeDescription" />
+        <Position x="720" y="704" />
+        <SpawnRadius Value="12" />
+      </StartLocation>
+      <WorldObjective Id="KrakenMareRecovery" />
+      <WorldObjective Id="ManufacturingBasics" />
+      <WorldObjective Id="Stations" />
+      <WorldObjective Id="Trading" />
+      <WorldObjective Id="Concepts" />
+      <SpaceMap Id="KrakenMareSpaceMap" />
+      <Gravity>-1.354293</Gravity>
+      <GlobalAtmosphere>
+        <Temperature>
+          <Key Time="0" Value="93.15" InTangent="0" OutTangent="0" />
+          <Key Time="75" Value="93.15" InTangent="0" OutTangent="0" />
+          <Key Time="90" Value="89" InTangent="-0.41" OutTangent="-0.41" />
+          <Key Time="103" Value="84.15" InTangent="0" OutTangent="0" />
+          <Key Time="180" Value="84.15" InTangent="0" OutTangent="0" />
+        </Temperature>
+        <Gas>
+          <Gas Type="Nitrogen" Quantity="1419.82008" />
+          <Gas Type="Volatiles" Quantity="85.15906" />
+          <Gas Type="Hydrogen" Quantity="2.25935276" />
+          <Gas Type="Helium" Quantity="0.00150724" />
+        </Gas>
+      </GlobalAtmosphere>
+      <SkyBoxMaterialName>EuropaSky</SkyBoxMaterialName>
+      <SetSunInSkybox>false</SetSunInSkybox>
+      <SunPrefabName>MimasSun</SunPrefabName>
+      <MaxSunIntensity>0.55</MaxSunIntensity>
+      <Skybox />
+      <CelestialConstants BodyScale="1">
+        <TimeOffset Minutes="26" Seconds="0" />
+      </CelestialConstants>
+      <PlayableBody Id="Titan" Latitude="73" Longitude="0" />
+      <CelestialBodies>
+        <AtmosphericBody Id="Saturn" RadiusKm="58232">
+          <FixedRotation x="0.466" y="0.884" z="0" />
+        <Texture Path="Textures/saturn_diffuse.png" Format="DXT1" /><Ring /></AtmosphericBody>
+        <RockyBody Id="Titan" Parent="Saturn" RadiusKm="2574.76">
+          <SynodicRotation x="0.00607" y="0.999982" z="0" Days="15.945" />
+          <Texture Path="GameData/Worlds/KrakenMare/Textures/KrakenGlobe.png" Format="DXT1" />
+        </RockyBody>
+        <RockyBody Id="Mimas" Parent="Saturn" RadiusKm="198.2" />
+        <RockyBody Id="Enceladus" Parent="Saturn" RadiusKm="252.1" />
+        <RockyBody Id="Dione" Parent="Saturn" RadiusKm="561.4" />
+        <RockyBody Id="Rhea" Parent="Saturn" RadiusKm="763.8" />
+      </CelestialBodies>
+      <Stars>
+        <Star FadeHeight="480" />
+        <Star FadeHeight="480" />
+      </Stars>
+      <AmbientLighting>
+        <Sky r="0.25" g="0.19" b="0.125" />
+        <Equator r="0.18" g="0.135" b="0.095" />
+        <Ground r="0.08" g="0.069" b="0.065" />
+      </AmbientLighting>
+      <AtmosphericScattering>false</AtmosphericScattering>
+      <Minables Id="KrakenMareShoreDeposits" OreDensity="2.5">
+        <Surface Value="true" />
+      </Minables>
+      <!-- As on Vulcan, each 32 m cluster receives exactly one density setting. -->
+      <Minables Id="KrakenMareShelfDeposits" OreDensity="1">
+        <Surface Value="false" />
+      </Minables>
+      <RegionSet Id="KrakenMareDeepRegions">
+        <Texture Path="GameData/Worlds/KrakenMare/Textures/DeepRegions.png" Format="RGB24" LoadType="OnRequest" />
+        <Region Id="KrakenMareIronBasin" R="214" G="93" B="22">
+          <Name Value="Iron Basin" />
+        </Region>
+        <Region Id="KrakenMareSulphideBasin" R="43" G="166" B="125">
+          <Name Value="Sulphide Basin" />
+        </Region>
+        <Region Id="KrakenMareDenseBasin" R="120" G="102" B="192">
+          <Name Value="Dense Basin" />
+        </Region>
+        <Region Id="KrakenMareCobaltBasin" R="38" G="109" B="220">
+          <Name Value="Cobalt Basin" />
+        </Region>
+      </RegionSet>
+      <DeepMinables Id="KrakenMareIronBeds">
+        <Region Id="KrakenMareIronBasin" />
+      </DeepMinables>
+      <DeepMinables Id="KrakenMareSulphideBeds">
+        <Region Id="KrakenMareSulphideBasin" />
+      </DeepMinables>
+      <DeepMinables Id="KrakenMareDenseBeds">
+        <Region Id="KrakenMareDenseBasin" />
+      </DeepMinables>
+      <DeepMinables Id="KrakenMareCobaltBeds">
+        <Region Id="KrakenMareCobaltBasin" />
+      </DeepMinables>
+      <DeepMinablesRegionData>
+        <RegionSet Id="KrakenMareDeepRegions" />
+      </DeepMinablesRegionData>
+      <RegionSet Id="KrakenMarePlayableBounds">
+        <Texture Path="GameData/Worlds/KrakenMare/Textures/PlayableBounds.png" Format="RGB24" LoadType="OnRequest" />
+        <Region Id="KrakenMareSurveyArea" R="0" G="255" B="0" />
+        <Region Id="KrakenMareBoundaryWarning" R="0" G="0" B="255" />
+        <Region Id="KrakenMareBeyondSurvey" R="255" G="0" B="0" />
+      </RegionSet>
+      <PlayableArea Id="KrakenMareLeavingArea" Rule="Warning">
+        <Region Id="KrakenMareBoundaryWarning" />
+      </PlayableArea>
+      <PlayableArea Id="KrakenMareInvalidArea" Rule="Invalid">
+        <Region Id="KrakenMareBeyondSurvey" />
+      </PlayableArea>
+      <GeographicRegionData>
+        <DefaultRegionName Value="Kraken Mare" />
+        <RegionSet Id="KrakenMareDeepRegions" />
+      </GeographicRegionData>
+      <TerrainSettings Path="GameData/Worlds/KrakenMare/DeepTerrain" WorldSize="4096">
+        <Curvature Value="0.0000001942" />
+        <MiniMap Path="GameData/Worlds/KrakenMare/Textures/Minimap.png" Format="DXT1" LoadType="OnRequest" />
+        <MaterialSettings>
+          <Macro>
+            <MacroTextureBlend Value="0.96" />
+            <Albedo Path="GameData/Worlds/KrakenMare/Textures/ShelfMacro.png" Format="BC7" LoadType="OnRequest" />
+            <Normal Path="GameData/Worlds/KrakenMare/Textures/ShelfNormal.png" LoadType="OnRequest" Value="0.28" />
+          </Macro>
+          <!-- Grain and sand ripples use native normal maps. Terrain displacement stays disabled. -->
+          <Detail UVScale="0.58" DetailFadeStart="46" DetailFadeEnd="132" FractalDepthScale="0" LodMin="2" MipmapBias="-0.22" BlendSharpness="14">
+            <GroupOne>
+              <Albedo Path="GameData/Worlds/KrakenMare/Textures/Shale.png" Format="DXT1" LoadType="OnRequest" />
+              <Normal Path="GameData/Worlds/KrakenMare/Textures/GrainNormal.png" LoadType="OnRequest" Value="0.52" />
+              <Roughness Path="GameData/Worlds/KrakenMare/Textures/GrainRoughness.png" Format="BC4" LoadType="OnRequest" Value="0.40" />
+              <Displacement Path="GameData/Worlds/KrakenMare/Textures/GrainHeight.png" Format="BC4" LoadType="OnRequest" Value="0" />
+            </GroupOne>
+            <GroupTwo>
+              <Albedo Path="GameData/Worlds/KrakenMare/Textures/Silt.png" Format="DXT1" LoadType="OnRequest" />
+              <Normal Path="GameData/Worlds/KrakenMare/Textures/SiltNormal.png" LoadType="OnRequest" Value="0.39" />
+              <Roughness Path="GameData/Worlds/KrakenMare/Textures/SiltRoughness.png" Format="BC4" LoadType="OnRequest" Value="0.34" />
+              <Displacement Path="GameData/Worlds/KrakenMare/Textures/GrainHeight.png" Format="BC4" LoadType="OnRequest" Value="0" />
+            </GroupTwo>
+          </Detail>
+        </MaterialSettings>
+      </TerrainSettings>
+    </World>
+  </WorldSettings>
+</GameData>
+
+
+

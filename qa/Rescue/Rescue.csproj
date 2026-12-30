@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <NoWarn>0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../runtime/Rescue.cs;../../runtime/RescueStatus.cs" />
+    <Compile Include="../../runtime/Bandage.cs;../../runtime/BandagePrinter.cs" />
+  </ItemGroup>
+</Project>

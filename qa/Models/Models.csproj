@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework>
+  <OutputType>Exe</OutputType>
+  <NuGetAudit>false</NuGetAudit>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <GamePath Condition="'$(GamePath)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Stationeers</GamePath>
+ </PropertyGroup>
+ <ItemGroup>
+  <Reference Include="$(GamePath)\rocketstation_Data\Managed\UnityEngine.CoreModule.dll"/>
+  <Compile Include="../../runtime/WeaponMetal.cs;../../runtime/WeaponShape.cs;../../runtime/WeaponInduction.cs;../../runtime/WeaponReceivers.cs"/>
+ </ItemGroup>
+</Project>

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ <Name>English</Name>
+ <Code>EN</Code>
+ <Font>font_english</Font>
+ <Interface>
+  <Record><Key>KrakenMareName</Key><Value>Titan — Kraken Mare</Value></Record>
+  <Record><Key>KrakenMareShortDescription</Key><Value>Recover a lost fuel station on the shore of a methane sea.</Value></Record>
+  <Record><Key>KrakenMareDescription</Key><Value>Blackwater HQ went silent at 03.17. Follow the broken bridge to X 7, Z 71. Seal a room, repair the burnt cables and bring your own turbines.&#10;&#10;Story starts beside the bridge. Free offers three landing sites. Ration water and breathing gas until you reach the asteroids. Titan has only volatile ice.</Value></Record>
+  <Record><Key>KrakenMareLandingName</Key><Value>Kraken Landing</Value></Record>
+  <Record><Key>KrakenMareLandingDescription</Key><Value>Dry ground at the foot of the Blackwater bridge. Follow the yellow rails north and save jetpack fuel for the missing span.</Value></Record>
+  <Record><Key>KrakenMareRidgeName</Key><Value>Amber Ridge</Value></Record>
+  <Record><Key>KrakenMareRidgeDescription</Key><Value>Above the western fjords. Choose the high ground for a long overland recovery mission.</Value></Record>
+  <Record><Key>KrakenMareKnifeName</Key><Value>Knife Island</Value></Record>
+  <Record><Key>KrakenMareKnifeDescription</Key><Value>Isolated terrain near rich deep deposits. The colony is a long way off. Check the return range on your jetpack.</Value></Record>
+  <Record><Key>KrakenMareStandardName</Key><Value>Expedition • Hard</Value></Record>
+  <Record><Key>KrakenMareStandardDescription</Key><Value>One shared lander, three turbines and ten hydroponic trays. Heat the biomass in your Arc Furnace for charcoal. Grow switchgrass for the next batch.</Value></Record>
+  <Record><Key>KrakenMareBrutalName</Key><Value>Stranded • Brutal</Value></Record>
+  <Record><Key>KrakenMareBrutalDescription</Key><Value>Share one crate, a 9 MPa Mk II oxygen tank, two turbines and two growing trays. Grow switchgrass before your biomass runs out.</Value></Record>
+  <Record><Key>KrakenMareStandardCommunityName</Key><Value>Expedition • Community</Value></Record>
+  <Record><Key>KrakenMareStandardCommunityDescription</Key><Value>Each new arrival receives an expedition lander. Respawning does not replace it.</Value></Record>
+  <Record><Key>KrakenMareBrutalCommunityName</Key><Value>Stranded • Community</Value></Record>
+  <Record><Key>KrakenMareBrutalCommunityDescription</Key><Value>One survival crate and a 9 MPa Mk II oxygen tank per new arrival. No resupply on respawn.</Value></Record>
+  <Record><Key>KrakenMareBrutalPowerPackageName</Key><Value>Wind Power Package</Value></Record>
+  <Record><Key>KrakenMareBrutalHatchSuppliesName</Key><Value>Hatch and Irrigation Supplies</Value></Record>
+  <Record><Key>KrakenMareSeedPackageName</Key><Value>Blackwater Seeds and Biomass</Value></Record>
+  <Record><Key>KrakenMareGrowGasName</Key><Value>Greenhouse CO2</Value></Record>
+  <Record><Key>KrakenMareStarterAutolatheName</Key><Value>Starter Autolathe</Value></Record>
+  <Record><Key>KrakenMareStationBatterySupplies</Key><Value>Station Battery Supplies</Value></Record>
+ </Interface>
+ <Things>
+  <RecordThing>
+   <Key>ItemKrakenDeepScan</Key><Value>Deep Ore Scanner • Licence</Value>
+   <Description>The shuttle installed this upgrade for the whole crew at touchdown. Press M and select Deep ore to inspect explored ground. The licence can be stored.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenRelayLog</Key><Value>Blackwater • Relay trace</Value>
+   <Description>Upload this field chip under Special / Archive at a mission computer. Keep the chip in your hand.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenCrewLog</Key><Value>Blackwater • Ward seven</Value>
+   <Description>Hold this medical recording and upload it at the mission computer under Special / Archive.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSecurityLog</Key><Value>Blackwater • Camera 04</Value>
+   <Description>Hold the security chip to upload its footage at the mission computer under Special / Archive.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenBioLight</Key><Value>Pelagos Biolight</Value>
+   <Description>A green chemical light made from one unit of Alien Organic Material. Activate like a normal chemical light. Lasts 15 minutes.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenDiveSuit</Key><Value>Pelagos Pressure Suit</Value>
+   <Description>Deep water protection. Use the matching helmet and check life support before entering the sea.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenDiveHelmet</Key><Value>Pelagos Floodlight Helmet</Value>
+   <Description>Switch on the lamp for a wider view underwater. Wear with the Pelagos Pressure Suit.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenDiverSub</Key><Value>Manta One</Value>
+   <Description>A wearable wet sub with sonar and cargo storage. Keep your suit sealed. Check battery, air and propellant before diving.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenLabCore</Key><Value>Pelagos Recorder</Value>
+   <Description>Return the sealed recorder to the mission terminal and upload it under Special / Archive.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenLabKit</Key><Value>Kit (Blackwater Research Lab)</Value>
+   <Description>Build within 100 m of your mission computer. Fit an empty Plant Genetic Analyzer with a screwdriver, then two cable coils with wire cutters. Connect 250 W.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenLab</Key><Value>Blackwater Research Lab</Value>
+   <Description>Supply 250 W and switch on. Hold a sample and choose Special / Bio lab at a mission computer within 100 m. Research benefits your whole crew.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenBlackoutSilo</Key><Value>Blackout Silo</Value>
+   <Description>Power with 2 kW. Run Operation Blackout at a mission computer within 100 m. Leave open sky above the silo.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenBlackoutSiloKit</Key><Value>Kit (Blackout Silo)</Value>
+   <Description>For Operation Blackout in Story. Build within 100 m of the mission computer. Supply 2 kW and keep the space above clear.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenSeismicSensor</Key><Value>Seismic Sensor</Value>
+   <Description>Wire 50 W. Place a second sensor at least 12 m away. Keep both within 100 m of the mission computer.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSeismicSensorKit</Key><Value>Kit (Seismic Sensor)</Value>
+   <Description>Operation Blackout requires two of these in Story mode. Each needs 50 W.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenHiveHeart</Key><Value>Hive Heart</Value>
+   <Description>Recovered at Ground Zero. Hold the heart and 30 Alien Organic Material to study Queen tissue in the Bio lab.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenAlienOrganics</Key><Value>Alien Organic Material</Value>
+   <Description>Grind a fallen hunter within three minutes. Keep this stack in your other hand to fill it up to 50. Feed the material into a {THING:StructureRecycler}. Separate the mix in a {THING:StructureCentrifuge}, then smelt the {THING:ItemBiomass} in any furnace. Each unit yields one {THING:ItemCharcoal}.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenHandgun</Key><Value>Blackwater Handgun</Value>
+   <Description>Right-click to toggle 1.35× iron sights. Tap primary fire. Hunter hits deal 25 damage to the body or 50 to the head through 25 m, falling to zero at 70 m. Holds 10 rounds of .45 handgun ammo. Reloads from your pack when empty. Press R to replace a partial magazine. Print at the Security Printer.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenArcPistol</Key><Value>Blackwater Arc Pistol</Value>
+   <Description>Right-click to toggle 1.35× iron sights. Requires a {THING:ItemKrakenArcCell}, sold separately in the orbital store. Deals 100 damage to a hunter, doubled on a headshot. Range 42 m. Uses 0.6 kJ per shot. The arc jumps to two more hunters within 8 m per jump, losing 20% damage each time. Direct hits damage structures.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenArcCarbine</Key><Value>Blackwater Storm Carbine</Value>
+   <Description>Right-click to toggle 1.35× iron sights. Requires a {THING:ItemKrakenArcCell}, sold separately in the orbital store. Deals 150 damage to a hunter, doubled on a headshot. Range 70 m. Uses 1.2 kJ per shot. The arc jumps to four more hunters within 12 m per jump, losing 20% damage each time. Direct hits damage structures.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenArcCell</Key><Value>Blackwater Arc Cell</Value>
+   <Description>Rechargeable 180 kJ power cell sold only in the orbital store. A full charge gives up to 300 Arc Pistol shots or 150 Storm Carbine shots. Group up to five per cargo or ammo box slot. Separate cells for charging. Cold exposure reduces available energy.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSMG</Key><Value>Blackwater SMG</Value>
+   <Description>Right-click to toggle 1.35× iron sights. Hold primary fire for automatic fire. Hunter hits deal 25 damage to the body or 50 to the head through 35 m, falling to zero at 100 m. Holds 25 rounds of 9 mm SMG ammo. Reloads from your pack when empty. Press R to replace a partial magazine. Print at the Security Printer.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenShotgun</Key><Value>Blackwater Pump Shotgun</Value>
+   <Description>Right-click to toggle 1.35× iron sights. Free both hands to shoulder the shotgun. Each shell fires nine pellets. A full hit deals 75 body or 150 head damage to a hunter through 10 m, falling to zero at 25 m. Holds six shells. The pump cycles in 0.64 seconds. Press R to reload early. Print at the Security Printer.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSniper</Key><Value>Blackwater Sniper Rifle</Value>
+   <Description>Free both hands. Right-click for 5× zoom. Aim where the thin crosshairs meet as you breathe. The rifle has no hip dot. A clear shot deals 75 damage to a hunter or 150 on a headshot at any distance. Holds 5 precision rounds. Press R to reload early. Print the rifle and its ammunition at the Security Printer.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenRifleMagazine</Key><Value>Blackwater Precision Rifle Ammo</Value>
+   <Description>For the Blackwater Sniper Rifle. Stacks to 50 in storage. Loads 5 rounds. Print 10 at the Security Printer for 4 iron and 1 copper.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenArmouredHardsuit</Key><Value>Armoured Hardsuit</Value>
+   <Description>Puncture-proof suit with five filters and two battery slots. The reserve takes over when the main cell runs out or is removed. Restores 5% of maximum durability per Titan day, up to 100%. Reduces hunter claw damage by 35% and ballistic damage to the torso by half. Fit breathing equipment and power before going outside.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenArmouredHelmet</Key><Value>Armoured Hardsuit Helmet</Value>
+   <Description>Wear the helmet and press U to cycle scanner lenses. Press Y to toggle repair view. Look for broken cables and pipes and yellow highlights on damaged structures. Puncture-proof. Restores 5% of maximum durability per Titan day, up to 100%. Reduces hunter claw damage by 15% and ballistic damage to the head by half. Pair with the Armoured Hardsuit for 50% protection against claws.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>UniformKrakenAurora</Key><Value>Aurora Flow Uniform</Value>
+   <Description>Wear in your uniform slot for 150% hygiene and reduced thirst in the heat. Open the uniform and press Use toilet above 25% waste. The blue canister supplies clean water and the orange one collects polluted water. Refill and empty them separately. The cooling layer works even with the canisters removed.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenAuroraJetpack</Key><Value>Aurora IV Plasma Jetpack</Value>
+   <Description>Orbital store exotic with 19 cargo slots and a separate propellant slot. Use the thrust buttons to select 14, 18, 22 or 25 m/s. Fuel use per pulse is 100%, 112%, 129% or 150% of a Hardsuit Jetpack at its default setting. Ships with a nitrogen canister.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenWirelessCellXL</Key><Value>Extra Large Wireless Battery Cell</Value>
+   <Description>Orbital store exclusive. Stores four times the energy of a large cell. Loses 80% less charge to cold. Uses the usual Omni Power Transmitter range and charging rate.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenGuardKit</Key><Value>Kit (Blackwater Guard Turret)</Value>
+   <Description>Print at the Security Printer or order from the orbital store. Aim the barrel down the approach. Weld one iron sheet and fit one cable coil with wire cutters. Connect 500 W, load Guard rounds above the power socket and switch on.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenGuard</Key><Value>Blackwater Guard Turret</Value>
+   <Description>Covers a 90° arc out to 12 m. Fires four-round bursts with a four-second cooldown. Load up to 100 Guard rounds in each of four feeds above the switch. Requires 500 W.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenGuardRounds</Key><Value>Blackwater Guard Rounds</Value>
+   <Description>For the Guard Turret only. Print 25 rounds at the Security Printer for 4 iron and 1 copper. Stacks to 100 in a feed or the Blackwater Ammo Box.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenShockStripKit</Key><Value>Kit (Blackwater Shock Strip)</Value>
+   <Description>Print at the Security Printer or order from the orbital store. Place across a doorway, weld on one iron sheet and fit one cable coil with wire cutters. Connect 100 W and switch on.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenShockStrip</Key><Value>Blackwater Shock Strip</Value>
+   <Description>Ground hunters take 10 damage and move 65% slower for two seconds when they cross. Lay the two-metre strip in a Guard Turret’s firing arc. Requires 100 W.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenArcSentry</Key><Value>Portable Arc Sentry</Value>
+   <Description>Earlier portable model. Place on solid ground or a deck and switch on. Targets exposed hunters within 25 m. Each shot draws 600 J from the removable battery.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenArcSentryKit</Key><Value>Kit (Blackwater Arc Sentry)</Value>
+   <Description>Order from the orbital store. Place upright, weld on four steel sheets and fit four cable coils with wire cutters. Connect 500 W of power and switch on.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenArcSentry</Key><Value>Blackwater Arc Sentry</Value>
+   <Description>Tracks exposed hunters within 32 m. Prioritizes attackers and howlers. Allow 500 W on the cable network and keep its line of fire clear.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenBandage</Key><Value>Silicone Bandage</Value>
+   <Description>Print two bandages for one silicon in the Tool Printer. Stacks to five. Hold one in your active hand and hold secondary use for 1.5 seconds to restore up to 25 health. You can keep your suit sealed. Use duct tape for leaks and a Health Injector to revive a crewmate.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenAmmoBox</Key><Value>Blackwater Ammo Box</Value>
+   <Description>Each of the four slots holds up to 50 matching handheld rounds, 100 Guard rounds or five Arc Cells. Accepts .45, 9 mm, buckshot and precision rifle ammunition. Keep the box in your equipped pack to reload. A new box from the Security Printer is empty.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenMagazine</Key><Value>Blackwater .45 Handgun Ammo</Value>
+   <Description>For the Blackwater handgun. Stacks to 50 in storage. Loads 10 rounds. Print 10 at the Security Printer for 4 iron and 1 copper.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSMGMagazine</Key><Value>Blackwater 9 mm SMG Ammo</Value>
+   <Description>For the Blackwater SMG. Stacks to 50 in storage. Loads 25 rounds. Print 10 at the Security Printer for 4 iron and 1 copper.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSlugMagazine</Key><Value>Blackwater Buckshot Shells</Value>
+   <Description>For the Blackwater pump shotgun. Nine pellets per shell. Stacks to 50 in storage. Loads six shells. Print 10 at the Security Printer for 4 iron and 1 copper.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenRodKit</Key><Value>Kit (Kraken Lightning Rod)</Value>
+   <Description>Place the mast upright with a clear view of the sky. Weld on 8 steel sheets, then use a screwdriver and 10 cable coils.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenRod</Key><Value>Kraken Lightning Rod</Value>
+   <Description>Intercepts lightning within 25 m horizontally. Keep the tip above the sea and clear of roofs. It protects without power. Connect a cable to capture up to five 5 kW pulses per circuit per storm.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>StructureKrakenPipeOverflow</Key><Value>Pop-up Overflow</Value>
+   <Description>Select this fitting from {THING:ItemKitPipeLiquid} on Titan. Snap beside an open liquid pipe. Aim the green cap into open space. It spills excess liquid above 95% capacity and vents gas above 1 MPa. A flooded or high-pressure outlet can limit relief. Keep methane discharge away from habitats.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenMissionBoard</Key><Value>Titan Mission Motherboard</Value>
+   <Description>Install in a powered, unlocked computer on Titan. Select Missions on the screen for assignments, surveys, rocket dispatch and the orbital store. F7 also opens the terminal. Shift + F7 switches to storm updates only.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenPickupGrenade</Key><Value>Titan Pickup Grenade</Value>
+   <Description>Throw or drop from your hand within 100 m of the mission computer. Wait for it to settle, then request a rocket while the orange smoke and cyan laser are visible. The grenade burns out after 90 seconds. Clear landing pads have priority.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenPickupBeacon</Key><Value>Titan Pickup Beacon</Value>
+   <Description>Fit a battery, switch on and throw within 100 m of the mission terminal. Let the beacon settle before calling the rocket. Clear landing pads take priority over dry rooftops and ground.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSurveyBeacon</Key><Value>Titan Survey Beacon</Value>
+   <Description>Place the beacon upright on dry ground in the assigned survey area, then press Start Scan on the front panel. New beacons come charged. The rotating dish attracts hunters after the first day. Guard it until it ejects a {THING:ItemKrakenSurveyChip}, then take the beacon with you.</Description>
+  </RecordThing>
+  <RecordThing>
+   <Key>ItemKrakenSurveyChip</Key><Value>Titan Survey Data Chip</Value>
+   <Description>Contains a recording for a specific Blackwater survey. Put the chip in the orange rocket crate and confirm the shipment at the mission computer.</Description>
+  </RecordThing>
+ </Things>
+ <Slots>
+  <Record><Key>KrakenReserveBattery</Key><Value>Reserve Battery</Value></Record>
+  <Record><Key>KrakenClean</Key><Value>Clean water</Value></Record>
+  <Record><Key>KrakenDirty</Key><Value>Waste water</Value></Record>
+ </Slots>
+ <Interactables>
+  <Record><Key>KrakenToilet</Key><Value>Use toilet</Value></Record>
+ </Interactables>
+</Language>
+

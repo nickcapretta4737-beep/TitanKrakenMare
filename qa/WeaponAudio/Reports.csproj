@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../runtime/AlienWeaponAudio.cs"/>
+    <Compile Include="../../runtime/FieldAudio.cs"/>
+    <None Include="../../Mod/Audio/Field/*.wav" Link="Audio/Field/%(Filename)%(Extension)" CopyToOutputDirectory="Always"/>
+  </ItemGroup>
+</Project>

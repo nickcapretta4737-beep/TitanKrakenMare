@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType>
+  <ImplicitUsings>enable</ImplicitUsings><NuGetAudit>false</NuGetAudit><NoWarn>0649</NoWarn>
+</PropertyGroup>
+<ItemGroup><Compile Include="../../runtime/TitanStore.cs;../../runtime/StoreFlight.cs;../../runtime/StoreCargo.cs;../../runtime/AuroraSupply.cs;../../runtime/AuroraWater.cs"/></ItemGroup>
+</Project>

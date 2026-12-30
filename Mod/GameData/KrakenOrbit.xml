@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <SpaceMap Id="KrakenMareSpaceMap" OrbitDistance="200">
+    <Entry Id="KrakenMareCloseOrbit" Code="10" IsCharted="true">
+      <Name Value="Kraken Mare Orbit" />
+      <Connection Id="KrakenMareBorealis" Difficulty="100" />
+      <Deploy Type="DeliveryPayload" />
+      <SurfaceScan />
+      <MapDisplay X="0" Y="0">
+        <Icon Id="StandardNode01" Size="3" />
+        <DynamicPanel Orientation="0" Offset="20" ExtraSize="38" Grow="true" />
+      </MapDisplay>
+    </Entry>
+    <LowOrbitHub Id="KrakenMareLowOrbit" IsCharted="true">
+      <Name Value="LowOrbitHub" />
+      <MapDisplay X="0" Y="0">
+        <Icon Id="StandardNode01" Size="3" />
+        <!-- Keep multiple columns of mounts clear of Borealis to the left. -->
+        <DynamicPanel Orientation="2" Offset="64" Grow="true" />
+      </MapDisplay>
+    </LowOrbitHub>
+    <Node Id="KrakenMareBorealis" Code="1" IsCharted="true">
+      <Name Value="Borealis Relay" />
+      <Deploy Type="DeliveryPayload" />
+      <Connection Id="KrakenMareEnceladusOrbit" Difficulty="150" />
+      <Connection Id="KrakenMareDione" Difficulty="180" />
+      <MapDisplay X="-145" Y="15">
+        <Icon Id="RendezvousNode" Size="3" />
+        <DynamicPanel Orientation="2" Offset="32" Grow="true" />
+      </MapDisplay>
+    </Node>
+    <Node Id="KrakenMareEnceladusOrbit" Code="2" IsCharted="true">
+      <Name Value="Enceladus Orbit" />
+      <Deploy Type="DeliveryPayload" />
+      <Connection Id="KrakenMareTransfer" Difficulty="180" />
+      <MapDisplay X="-345" Y="155">
+        <Icon Id="StatMisc05" Size="3" Tint="159,199,235,255" />
+        <DynamicPanel Orientation="0" Offset="32" Grow="true" />
+      </MapDisplay>
+      <Discover Difficulty="100">
+        <Site Id="KrakenMareEnceladusOrbitSiteCondensate">
+          <Name Value="South Polar Plume" />
+          <MapDisplay>
+            <Icon Id="IceBelt" />
+          </MapDisplay>
+          <Deposit>
+            <Density Min="2" Max="5" />
+            <Richness Min="2" Max="4" />
+            <Size Min="2" Max="4" />
+            <Composition>
+              <Ice Nitrogen="18" CarbonDioxide="6" />
+            </Composition>
+          </Deposit>
+          <Survey />
+        </Site>
+      </Discover>
+    </Node>
+    <Node Id="KrakenMareTransfer" Code="3" IsCharted="true">
+      <Name Value="Saturn Transfer" />
+      <Deploy Type="DeliveryPayload" />
+      <Connection Id="KrakenMareRheaOrbit" Difficulty="200" />
+      <Connection Id="KrakenMareRingDebris" Difficulty="160" />
+      <MapDisplay X="-555" Y="5">
+        <Icon Id="SlingshotNode" Size="4" Tint="239,156,104,255" />
+        <DynamicPanel Orientation="2" Offset="38" Grow="true" />
+      </MapDisplay>
+    </Node>
+    <Node Id="KrakenMareRheaOrbit" Code="4" IsCharted="true">
+      <Name Value="Rhea Orbit" />
+      <Deploy Type="DeliveryPayload" />
+      <MapDisplay X="-755" Y="-160">
+        <Icon Id="StatMisc03" Size="3" Tint="234,190,135,255" />
+        <DynamicPanel Orientation="1" Offset="32" Grow="true" />
+      </MapDisplay>
+      <Discover Difficulty="135">
+        <Site Id="KrakenMareRheaOrbitSiteSilicates">
+          <Name Value="Silicate Fragments" />
+          <MapDisplay>
+            <Icon Id="SparseAsteroid03" />
+          </MapDisplay>
+          <Deposit>
+            <Density Min="2" Max="5" />
+            <Richness Min="2" Max="4" />
+            <Size Min="2" Max="5" />
+            <Composition>
+              <ReagentMix Silicon="0.64" Iron="0.22" Copper="0.08" />
+            </Composition>
+          </Deposit>
+          <Survey />
+        </Site>
+      </Discover>
+    </Node>
+    <Node Id="KrakenMareRingDebris" Code="5" IsCharted="true">
+      <Name Value="E Ring Debris" />
+      <Deploy Type="DeliveryPayload" />
+      <MapDisplay X="-630" Y="245">
+        <Icon Id="DenseAsteroid05" Size="3" Tint="211,135,112,255" />
+        <DynamicPanel Orientation="0" Offset="30" Grow="true" />
+      </MapDisplay>
+      <Discover Difficulty="150">
+        <Site Id="KrakenMareRingDebrisSiteMetals">
+          <Name Value="Heavy-Metal Fragments" />
+          <MapDisplay>
+            <Icon Id="MetallicAsteroid05" />
+          </MapDisplay>
+          <Deposit>
+            <Density Min="2" Max="4" />
+            <Richness Min="1" Max="3" />
+            <Size Min="2" Max="4" />
+            <Composition>
+              <ReagentMix Nickel="0.38" Cobalt="0.24" Uranium="0.08" />
+            </Composition>
+          </Deposit>
+          <Survey />
+        </Site>
+      </Discover>
+    </Node>
+    <Node Id="KrakenMareDione" Code="6" IsCharted="true">
+      <Name Value="Dione Flyby" />
+      <Deploy Type="DeliveryPayload" />
+      <Connection Id="KrakenMareCassini" Difficulty="140" DistanceMultiplier="1" />
+      <MapDisplay X="120" Y="-165">
+        <Icon Id="EccentricOrbitNode" Size="3" Tint="154,191,236,255" />
+        <DynamicPanel Orientation="2" Offset="32" Grow="true" />
+      </MapDisplay>
+    </Node>
+    <Node Id="KrakenMareCassini" Code="7" IsCharted="true">
+      <Name Value="Cassini Division" />
+      <Deploy Type="DeliveryPayload" />
+      <Connection Id="KrakenMareSaturnRings" Difficulty="160" />
+      <Connection Id="KrakenMareTankerApproach" Difficulty="175" />
+      <MapDisplay X="440" Y="-165">
+        <Icon Id="EccentricOrbitNode" Size="3" Tint="154,191,236,255" />
+        <DynamicPanel Orientation="2" Offset="32" Grow="true" />
+      </MapDisplay>
+    </Node>
+    <Node Id="KrakenMareSaturnRings" Code="8" IsCharted="true">
+      <Name Value="Saturn Ring Survey" />
+      <Deploy Type="DeliveryPayload" />
+      <MapDisplay X="635" Y="30">
+        <Icon Id="StatSaturn" Size="4" />
+        <DynamicPanel Orientation="0" Offset="35" Grow="true" />
+      </MapDisplay>
+      <Discover Difficulty="125">
+        <Site Id="KrakenMareSaturnRingsSiteMetals">
+          <Name Value="Ring Fragments" />
+          <MapDisplay>
+            <Icon Id="SparseAsteroid05" />
+          </MapDisplay>
+          <Deposit>
+            <Density Min="3" Max="6" />
+            <Richness Min="1" Max="3" />
+            <Size Min="2" Max="4" />
+            <Composition>
+              <ReagentMix Iron="0.52" Nickel="0.34" />
+            </Composition>
+          </Deposit>
+          <Survey />
+        </Site>
+      </Discover>
+    </Node>
+    <Node Id="KrakenMareTankerApproach" Code="9" IsCharted="true">
+      <Name Value="Lost Tanker" />
+      <Deploy Type="DeliveryPayload" />
+      <MapDisplay X="645" Y="-300">
+        <Icon Id="Satellite" Size="3" />
+        <DynamicPanel Orientation="1" Offset="30" Grow="true" />
+      </MapDisplay>
+      <Discover Difficulty="140">
+        <Site Id="KrakenMareTankerApproachSiteSalvage">
+          <Name Value="Tanker Salvage" />
+          <MapDisplay>
+            <Icon Id="Debris2" />
+          </MapDisplay>
+          <Deposit>
+            <Density Min="2" Max="4" />
+            <Richness Min="2" Max="4" />
+            <Size Min="2" Max="4" />
+            <Composition>
+              <ReagentMix Copper="0.36" Silicon="0.34" Gold="0.17" />
+            </Composition>
+          </Deposit>
+          <Survey />
+        </Site>
+      </Discover>
+    </Node>
+  </SpaceMap>
+</GameData>

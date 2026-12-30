@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework>
+  <OutputType>Exe</OutputType>
+  <NuGetAudit>false</NuGetAudit>
+  <NoWarn>0649,0414,9113</NoWarn>
+ </PropertyGroup>
+ <ItemGroup>
+  <Compile Include="../../runtime/FieldSurvey.cs;../../runtime/SurveyWaves.cs;../../runtime/AlienRules.cs;../../runtime/MissionRoster.cs;../../runtime/SurveySites.cs"/>
+ </ItemGroup>
+</Project>

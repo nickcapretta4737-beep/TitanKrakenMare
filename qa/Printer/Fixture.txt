@@ -1,0 +1,144 @@
+namespace HarmonyLib {
+    class HarmonyPatch(params object[] args):Attribute { public object[] Args=args; }
+    class HarmonyPostfix:Attribute {}
+}
+namespace UnityEngine {
+    static class Debug { public static void LogWarning(string message)=>throw new Exception(message); }
+}
+namespace Reagents {
+    readonly record struct Recipe(int Iron,int Copper,int Gold,int Steel,float Time,float Energy){
+        // Native equality deliberately ignores both timing and power.
+        public bool Equals(Recipe other)=>Parts==other.Parts;
+        public (int,int,int,int) Parts=>(Iron,Copper,Gold,Steel);
+        public override int GetHashCode()=>Parts.GetHashCode();
+    }
+    class ReagentMixture {
+        public (int,int,int,int) Parts;
+        public ReagentMixture(Recipe r)=>Parts=(r.Iron/2,r.Copper/2,r.Gold/2,r.Steel/2);
+        public ReagentMixture(ReagentMixture other)=>Parts=other.Parts;
+    }
+}
+namespace Assets.Scripts.Objects {
+    class DynamicThing(string name){
+        public string PrefabName=name;
+        public int PrefabHash=>PrefabName.GetHashCode();
+        public static implicit operator bool(DynamicThing d)=>d!=null;
+    }
+    class ToolUse(Item material,int quantity){
+        public Item ToolEntry2=material;
+        public int EntryQuantity2=quantity;
+    }
+    record BuildState(ToolUse Tool);
+}
+namespace Assets.Scripts.Objects.Items {
+    class Item(string name):DynamicThing(name);
+    class RecipeReference(DynamicThing item,Recipe value){
+        public DynamicThing DynamicThing=item;
+        public Recipe Recipe=value;
+    }
+    static class ElectronicReader { public static readonly List<RecipeReference> AutolatheRecipes=new(); }
+}
+namespace Assets.Scripts.Objects.Electrical {
+    class SecurityPrinter():DynamicThing("StructureSecurityPrinter"){
+        public readonly List<BuildState> BuildStates=new();
+    }
+    static class Autolathe { public static class RecipeComparable {
+        public static readonly Dictionary<DynamicThing,Recipe> AllRecipes=new();
+    }}
+    static class Recycler { public static readonly Dictionary<int,ReagentMixture> RecycleRecipes=new(); }
+}
+namespace KrakenMare {
+    class WorldSetting { public static void SetCurrent(){} }
+    class StartConditionData {}
+    class StartLocationData {}
+    static class WorldManager { public static string CurrentWorldId="Mars"; }
+    static class Titan { public static bool IsWorld(string world)=>world is "KrakenMare" or "KrakenMareDeep"; }
+    static class Prefab {
+        internal static readonly Dictionary<string,DynamicThing> Items=new();
+        public static T Find<T>(string key) where T:DynamicThing=>Items.GetValueOrDefault(key) as T;
+    }
+    public static class PrinterChecks {
+        private static void Select(string world){
+            WorldManager.CurrentWorldId=world;
+            typeof(SecurityPrinterCost).GetMethod("Selected",System.Reflection.BindingFlags.Static |
+                System.Reflection.BindingFlags.NonPublic).Invoke(null,null);
+        }
+        private static void Check(bool ok,string reason){
+            if(!ok)throw new Exception("Security printer: "+reason);
+        }
+        public static string Run(){
+            var kit=new Item("ItemKitSecurityPrinter");
+            var electronics=new Item("ItemKitElectronicsPrinter");
+            var iron=new Item("ItemIronSheets");
+            var steel=new Item("ItemSteelSheets");
+            var plastic=new Item("ItemPlasticSheets");
+            var machine=new SecurityPrinter();
+            foreach(var item in new DynamicThing[]{kit,electronics,iron,machine})Prefab.Items[item.PrefabName]=item;
+            var weld=new ToolUse(steel,2);
+            var casing=new ToolUse(plastic,2);
+            machine.BuildStates.AddRange(new BuildState[]{new(null),new(weld),new(null),new(casing),new(null)});
+            var normal=new Recipe(0,20,20,20,180,36000);
+            var target=new Recipe(20,10,2,0,120,12000);
+            var costs=Autolathe.RecipeComparable.AllRecipes;
+            var scrap=Recycler.RecycleRecipes;
+            int id=kit.PrefabHash,reference=electronics.PrefabHash;
+            costs[kit]=normal; costs[electronics]=target;
+            var native=scrap[id]=new(normal);
+            var source=scrap[reference]=new(target);
+            var reader=new RecipeReference(kit,normal);
+            var other=new RecipeReference(electronics,target);
+            ElectronicReader.AutolatheRecipes.AddRange(new[]{reader,other});
+            bool Same(Recipe a,Recipe b)=>a.Equals(b) && a.Time==b.Time && a.Energy==b.Energy;
+            bool Cost(Recipe r)=>Same(costs[kit],r) && Same(reader.Recipe,r);
+            Select("Mars");
+            Check(Cost(normal) && scrap[id]==native && weld.ToolEntry2==steel,"other planet");
+            foreach(string world in new[]{"KrakenMare","KrakenMareDeep"}){
+                Select(world);
+                Check(Cost(target) && scrap[id]!=source && scrap[id].Parts==(10,5,1,0),"recipe, reader and salvage");
+                Check(weld.ToolEntry2==iron && weld.EntryQuantity2==2 && casing.ToolEntry2==plastic &&
+                      machine.BuildStates.Count==5,"weld only");
+                var first=scrap[id];
+                SecurityPrinterCost.Apply();
+                Check(Cost(target) && first==scrap[id],"idempotence");
+            }
+            Select("Europa");
+            Check(Cost(normal) && weld.ToolEntry2==steel && scrap[id]==native &&
+                  Same(other.Recipe,target) && Same(costs[electronics],target) && scrap[reference]==source,"restore");
+            weld.EntryQuantity2=3;
+            Select("KrakenMare");
+            Check(weld.ToolEntry2==steel && weld.EntryQuantity2==3,"custom weld left alone");
+            Select("Mars");
+            weld.EntryQuantity2=2;
+
+            // A joining client receives new cost, tablet and recycler tables after world selection.
+            Select("KrakenMare");
+            var server=new Recipe(2,10,8,14,140,18000);
+            var serverTarget=new Recipe(30,12,4,0,100,9000);
+            reader.Recipe=costs[kit]=server;
+            other.Recipe=costs[electronics]=serverTarget;
+            var serverScrap=scrap[id]=new(server);
+            scrap[reference]=new(serverTarget);
+            SecurityPrinterCost.Apply();
+            Check(Cost(serverTarget) && scrap[id].Parts==(15,6,2,0),"effective host recipe");
+            Select("Mars");
+            Check(Cost(server) && scrap[id]==serverScrap && weld.ToolEntry2==steel,"restore host tables");
+            foreach(var later in new[]{serverTarget with {Time=42},serverTarget with {Energy=11}}){
+                Select("KrakenMare");
+                reader.Recipe=costs[kit]=later;
+                Select("Mars");
+                Check(Cost(later),"preserve another mod's time or energy change");
+            }
+            Select("KrakenMare");
+            var replacement=scrap[id]=new(server);
+            SecurityPrinterCost.Apply();
+            Check(Cost(serverTarget) && scrap[id]!=replacement && scrap[id].Parts==(15,6,2,0),"reloaded recycler");
+            Select("Mars");
+            Check(scrap[id]==replacement,"restore replacement recycler");
+            scrap.Remove(reference);
+            var prior=costs[kit];
+            Select("KrakenMare");
+            Check(Cost(prior) && scrap[id]==replacement && weld.ToolEntry2==steel,"missing reference is safe");
+            return "PASS Security Printer price, tablet, recycling, weld, world switching and server reload.";
+        }
+    }
+}

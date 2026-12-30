@@ -1,0 +1,13 @@
+ThunderCrack, ThunderDouble, and ThunderRumble are excerpts from Storm thunderbolts by stephan (recorded by Jc Guan and released through PDSounds). The recording is in the public domain.
+https://commons.wikimedia.org/wiki/File:Storm_thunderbolts.ogg
+
+ThunderRoll is an excerpt from Rain and thunder by Wikimedia Commons user Caesar. The recording is in the public domain.
+https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg
+
+The excerpts were trimmed, faded, filtered, and level matched for the game.
+
+The two Ellis archive recordings are original spoken logs created for Titan with OpenAI Sound.
+
+The Blackwater weapon sounds in Field combine original effects generated with OpenAI Sound, earlier Titan firing sounds and custom mechanical and electrical layers. The six guns have separate firing and reload cues.
+
+Radio contains original dialogue for Mercer, generated with OpenAI Sound and performed by a synthetic British male voice. The handheld radio effect combines a generated push-to-talk sound with a short chirp, filtered static, compression and squelch. The recordings contain no audio from another game.

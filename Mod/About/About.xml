@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ <Name>Titan — Kraken Mare</Name>
+ <Author>Kraken Mare</Author>
+ <Version>0.5.35</Version>
+ <ModID>local.krakenmare.titan</ModID>
+ <ModSide>Both</ModSide>
+ <IsBetaProgramMod>false</IsBetaProgramMod>
+ <WorkshopHandle>3864662356</WorkshopHandle>
+ <Description><![CDATA[Alright, so two MAJOR things you need to know, this map is not easy and if you can't survive on Vulcan or Europa on a brutal start, this is probably not the mod for you, 2nd thing is I am still adding to this map and Balancing the weapons/enemy stats, leave any feedback you have please. I want this map to continue to Improve just like my Miller's Tide map. Thank you!
+
+Blackwater HQ went silent during a superstorm. Cross the broken bridge over Titan’s methane sea, seal a room and bring the station back online.
+
+In Story mode, follow Mercer’s calls through 300 assignments. Grow food, defend survey beacons and ship cargo to orbit. Spend your earnings on weapons, armor and sentries. In Free mode, choose one of three landing sites and set your own goals.
+
+You have one day before the hunters emerge. Listen for howls, secure loose gear before storms and watch for flooding below the waterline. Conserve water and oxygen until you reach the asteroids.
+
+Requires BepInEx and StationeersLaunchPad on the server and all clients. Select Titan — Kraken Mare under New World.
+
+[url=https://github.com/nickcapretta4737-beep/TitanKrakenMare]Player guide and source code on GitHub[/url]]]></Description>
+ <ChangeLog><![CDATA[0.5.35 • GitHub and hunter guide
+[list]
+[*]Find the player guide, source code and build instructions through the GitHub link in the Workshop description.
+[*]The hunter table now labels shots to kill and explains the body and head columns. Weapon damage is unchanged.
+[/list]
+
+0.5.35 • Blackwater field guide
+[list]
+[*]Open the illustrated guide with the key shown on the HUD, normally F6. Browse seven chapters and pause the animated diagrams.
+[*]Print a Blackwater Research Lab kit and fit a Plant Genetic Analyzer. Choose from 30 crew studies in Story. Unlock faster crafting, cheaper recipes and faster crop growth with ore and produce.
+[*]Mission facilities can be built up to 100 m from the computer. Existing research carries over.
+[*]Ocean reflections skip unnecessary calculations.
+[/list]
+
+0.5.34 • Storm categories
+[list]
+[*]Check categories 1 to 5 on the HUD, weather station, mission computer and Mercer’s forecast captions.
+[*]Higher categories supply more turbine power at the same local wind speed. Category 5 peaks at five times the normal storm rating.
+[*]One storm in 48 reaches Category 5. It damages exposed gear and structures, respects wave protections and stops short of breaking them.
+[*]Blackwater sells the Aurora Flow Uniform for 8,500 credits. It maintains 150% hygiene and includes cooling, a toilet, 12 L of water and an empty waste canister.
+[*]Typing M in menus and using Construction Swarm tools leaves the crew map closed.
+[*]Ocean waves skip calculations for columns outside the visible mesh.
+[/list]
+
+0.5.33 • Aurora Flow
+[list]
+[*]Order the exotic Aurora Flow Uniform for 8,500 credits. Built-in cooling reduces thirst in the heat and maintains 150% hygiene while worn.
+[*]Use the toilet without opening your suit. The uniform comes with 12 L of clean water and a separate empty waste canister.
+[*]Typing M in a text field or using Construction Swarm tools leaves the crew map closed.
+[*]Ocean highlights skip unnecessary calculations in daylight and darkness.
+[/list]
+
+0.5.32 • Blackwater Expedition
+[list]
+[*]M opens the shared crew map. Explore together to reveal terrain, buildings and ruins. The Deep Ore Scanner adds local ore mixes for a one-time 2,500 credits.
+[*]Into bedrock moves to mission 24 for crews still working toward it. Drill for cobalt on shore near HQ at X 16, Z 24. Existing Knife Island rigs still qualify.
+[*]Listen to Ellis’s two recovered recordings in the Archive or replay the gate security feed.
+[*]Open Special at a Story mission computer. Recover the crew logs, investigate Pelagos and unlock Operation Blackout at story mission 60. These projects leave your three mission slots free.
+[*]Dive with the Manta One wet sub, sonar, a pressure suit and floodlights. Search for the submerged recorder, rare deposits and marine life.
+[*]Study hunter tissue at a powered centrifuge. Unlock medical, armour, lighting, sensing and Arc upgrades.
+[*]Locate three nests, protect the silo for three minutes and return to Ground Zero. Each cleared sector pays 5,000 credits and reduces future hunts nearby.
+[*]A Long Night returns every 4–6 Titan days. Link a dish for warning and survive until dawn for a share of 5,000 credits.
+[*]Armoured helmet controls. U cycles lenses. Y highlights broken lines and damaged structures.
+[*]Right-click for iron sights or the sniper’s 5× scope. The rifle has gentle sway, fine crosshairs and no white dot at the hip.
+[/list]
+
+0.5.31 • Rifle scope and iron sights
+[list]
+[*]Right-click to aim with any Blackwater gun. The handgun, shotgun, SMG, Arc Pistol and Storm Carbine raise their iron sights with 1.35× zoom. Click again to lower them.
+[*]The sniper rifle hides the white centre dot at the hip. Its 5× scope has thin crosshairs and gentle breathing sway. Shots follow the intersection.
+[/list]
+
+0.5.30 • Alien Organic Material
+[list]
+[*]The grinder fills the Alien Organic Material stack in your other hand up to 50. Only the excess drops beside the body.
+[/list]
+
+0.5.29 • Weather watch and cobalt
+[list]
+[*]Weather watch now needs an outdoor Weather Station within 40 m of the computer and a powered satellite dish aimed at the Wayfarer. A small dish works. Set 120° horizontal and 40° vertical.
+[*]Keep the dish powered and aimed for storm calls. Restore reception by realigning any dish. Free crews can tune in without a mission.
+[*]Power in reserve follows the first survey. Charge a standard or large Station Battery within 40 m to 90%.
+[*]Into bedrock now checks for a running Deep Miner in the cobalt basin near Knife Island and an online Centrifuge anywhere on Titan.
+[/list]
+
+0.5.28 • Frame time checks
+[list]
+[*]The ammo display spends less time checking your pack for spare rounds.
+[*]Landing and cyclone performance samples in Player.log now include the Titan version and separate CPU timings for camera setup, sky, snow, water and effects.
+[/list]
+
+0.5.27 • Power for the Wayfarer
+[list]
+[*]After your first mission computer check-in, open Special to help the crew of the Wayfarer survive a damaged reactor. The transfer runs alongside your other missions and uses no slot.
+[*]Aim a satellite dish at 120° horizontal and 40° vertical. Send 37.5 kWh to earn 20,000 credits for the crew. A medium dish at full power takes five hours. Pause and resume whenever you need the power at home.
+[*]Mercer briefs you on the damage, warns you about draining the grid and calls at half and full charge.
+[/list]
+
+0.5.26 • Field dressings
+[list]
+[*]Print two Silicone Bandages for one silicon at the basic Tool Printer. Carry up to five per stack in a tool belt or pack.
+[*]Hold secondary use for 1.5 seconds with a bandage in hand to recover up to 25 health. You can keep your suit sealed. Releasing early or being at full health costs nothing.
+[/list]
+
+0.5.25 • Hold the line
+[list]
+[*]Hunters patrol, investigate noise and break off failed attacks. Watch for a glowing throat. Take out the caller to buy 30 seconds.
+[*]Expect a coordinated assault every 5–8 days. Mercer gives 45 seconds of warning. Clear the attackers within five minutes to split 2,000 credits and earn a day free of roaming packs.
+[*]Hunters use extended access bridges. Guard Turrets and Arc Sentries can aim 60° down and 85° up.
+[*]Added 78 Mercer recordings, including three warnings for each of the 11 storms, new all-clears, combat advice, survey calls and freight updates.
+[/list]
+
+]]></ChangeLog>
+ <Tags><Tag>World Settings</Tag><Tag>Mineables</Tag></Tags>
+</ModMetadata>

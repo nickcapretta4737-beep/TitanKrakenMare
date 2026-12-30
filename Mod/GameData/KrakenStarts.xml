@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <!-- The original save IDs select Story. The first entry is also the menu default. -->
+  <StartCondition Id="KrakenMareStandard">
+    <Name Value="Story • Expedition" />
+    <Description Value="Hard. Share one lander with trading supplies and ten growing trays. Find wheat and the mission computer in the green crate." />
+    <PreviewButton Path="Interface/button_starting_standard.png" Format="RGB24" />
+    <Spawn Id="HardsuitNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+    <Spawn Id="LanderCapsuleSmall" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareLander" Event="NewWorld" />
+  </StartCondition>
+  <StartCondition Id="KrakenMareStandardFree">
+    <Name Value="Free • Expedition" />
+    <Description Value="Hard. Share one lander with trading supplies, wheat and ten growing trays. Use the Arc Furnace to turn biomass into charcoal." />
+    <PreviewButton Path="Interface/button_starting_standard.png" Format="RGB24" />
+    <Spawn Id="HardsuitNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+    <Spawn Id="LanderCapsuleSmall" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareFreeLander" Event="NewWorld" />
+  </StartCondition>
+  <StartCondition Id="KrakenMareBrutal" IsBrutal="true">
+    <Name Value="Story • Stranded" />
+    <Description Value="Brutal. Share a crate, two growing trays and a 9 MPa oxygen tank. Find the mission computer in the power package." />
+    <PreviewButton Path="Interface/button_starting_brutal.png" Format="RGB24" />
+    <Spawn Id="KrakenMareBrutalCrate" Event="NewWorld" />
+    <Spawn Id="KrakenMareBrutalLandingCapsule" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareBrutalNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+  </StartCondition>
+  <StartCondition Id="KrakenMareBrutalFree" IsBrutal="true">
+    <Name Value="Free • Stranded" />
+    <Description Value="Brutal. Share a crate, two growing trays and a 9 MPa oxygen tank. Grow switchgrass before your biomass runs out." />
+    <PreviewButton Path="Interface/button_starting_brutal.png" Format="RGB24" />
+    <Spawn Id="KrakenMareBrutalFreeCrate" Event="NewWorld" />
+    <Spawn Id="KrakenMareBrutalLandingCapsule" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareBrutalNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+  </StartCondition>
+  <!-- Use the native first-arrival event. Respawns retain the ordinary capsule and suit only. -->
+  <StartCondition Id="KrakenMareStandardCommunity">
+    <Name Value="Story • Expedition Community" />
+    <Description Value="Hard. Restore Blackwater HQ together. Each new arrival gets a lander and a mission computer once, with no resupply on respawn." />
+    <PreviewButton Path="Interface/button_starting_standard.png" Format="RGB24" />
+    <Spawn Id="HardsuitNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+    <Spawn Id="LanderCapsuleSmall" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareCommunityLander" Event="NewPlayer" />
+  </StartCondition>
+  <StartCondition Id="KrakenMareStandardCommunityFree">
+    <Name Value="Free • Expedition Community" />
+    <Description Value="Hard. Build freely with one expedition lander per new arrival. Respawning does not replace it." />
+    <PreviewButton Path="Interface/button_starting_standard.png" Format="RGB24" />
+    <Spawn Id="HardsuitNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+    <Spawn Id="LanderCapsuleSmall" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareFreeLander" Event="NewPlayer" />
+  </StartCondition>
+  <StartCondition Id="KrakenMareBrutalCommunity" IsBrutal="true">
+    <Name Value="Story • Stranded Community" />
+    <Description Value="Brutal. Each arrival gets a crate, a mission computer and a 9 MPa oxygen tank. No resupply on respawn." />
+    <PreviewButton Path="Interface/button_starting_brutal.png" Format="RGB24" />
+    <Spawn Id="KrakenMareBrutalCrate" Event="NewPlayer" />
+    <Spawn Id="KrakenMareBrutalLandingCapsule" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareBrutalNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+  </StartCondition>
+  <StartCondition Id="KrakenMareBrutalCommunityFree" IsBrutal="true">
+    <Name Value="Free • Stranded Community" />
+    <Description Value="Brutal. Each arrival gets a survival crate and a 9 MPa oxygen tank. No resupply on respawn." />
+    <PreviewButton Path="Interface/button_starting_brutal.png" Format="RGB24" />
+    <Spawn Id="KrakenMareBrutalFreeCrate" Event="NewPlayer" />
+    <Spawn Id="KrakenMareBrutalLandingCapsule" Event="NewPlayer" />
+    <Spawn Id="LanderCapsuleSmallRespawn" Event="RespawnPlayer" />
+    <Spawn Id="KrakenMareBrutalNewPlayer" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareSidearm" Event="NewPlayerKit" />
+    <Spawn Id="KrakenMareRespawnPlayer" Event="RespawnPlayerKit" />
+  </StartCondition>
+  <!-- All eight Titan starts use the normal Mars personal kit on death.
+       Only the first arrival grants supplies, starter credits and a sidearm. -->
+  <Spawn Id="KrakenMareRespawnPlayer">
+    <Spawn Id="KrakenMareRespawnHuman"><Species Id="Human" /></Spawn>
+    <Spawn Id="KrakenMareRespawnZrilian"><Species Id="Zrilian" /></Spawn>
+    <Spawn Id="DefaultRobot"><Species Id="Robot" /></Spawn>
+  </Spawn>
+  <Spawn Id="KrakenMareRespawnClothing">
+    <Item Id="UniformOrangeJumpSuit" SlotId="Uniform">
+      <Item Id="ItemCreditCard" SlotId="CreditCard"><Quantity Value="0" /></Item>
+    </Item>
+    <Item Id="ItemDuctTape" SlotIndex="1" />
+    <Item Id="ItemSpaceHelmet" SlotId="Helmet" />
+  </Spawn>
+  <Spawn Id="KrakenMareRespawnHuman">
+    <Spawn Id="KrakenMareRespawnClothing" />
+    <Item Id="ItemEvaSuit" SlotId="Suit">
+      <Item Id="ItemGasCanisterEmpty" SlotId="AirTank">
+        <Name Key="SpawnDataOxygenCanister" />
+        <Color Id="White" />
+        <Gas Type="Oxygen" Moles="150" Celsius="20" />
+      </Item>
+      <Item Id="ItemGasFilterCarbonDioxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterCarbonDioxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterCarbonDioxide" SlotId="Filter" />
+      <Item Id="ItemGasCanisterEmpty" SlotId="WasteTank" />
+      <Item Id="ItemBatteryCellLarge" SlotId="LifeSupport"><Charge State="Full" /></Item>
+    </Item>
+    <Spawn Id="DefaultJetpack" />
+    <Spawn Id="DefaultToolbelt" />
+  </Spawn>
+  <Spawn Id="KrakenMareRespawnZrilian">
+    <Spawn Id="KrakenMareRespawnClothing" />
+    <Item Id="ItemEvaSuit" SlotId="Suit">
+      <Item Id="ItemGasCanisterEmpty" SlotId="AirTank">
+        <Name Key="SpawnDataMethaneCanister" />
+        <Color Id="Red" />
+        <Gas Type="Volatiles" Moles="150" Celsius="20" />
+      </Item>
+      <Item Id="ItemGasFilterNitrousOxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterNitrousOxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterNitrousOxide" SlotId="Filter" />
+      <Item Id="ItemGasCanisterEmpty" SlotId="WasteTank" />
+      <Item Id="ItemBatteryCellLarge" SlotId="LifeSupport"><Charge State="Full" /></Item>
+    </Item>
+    <Spawn Id="DefaultJetpack" />
+    <Spawn Id="DefaultToolbelt" />
+  </Spawn>
+  <Spawn Id="KrakenMareSidearm">
+    <!-- This group is routed into the player's equipped pack, after the native kit. -->
+    <Item Id="ItemKrakenHandgun">
+      <Item Id="ItemKrakenMagazine" SlotIndex="0"><Quantity Value="10" /></Item>
+    </Item>
+    <Item Id="ItemKrakenAmmoBox">
+      <Item Id="ItemKrakenMagazine" SlotIndex="0"><Quantity Value="10" /></Item>
+      <Item Id="ItemKrakenMagazine" SlotIndex="1"><Quantity Value="10" /></Item>
+      <Item Id="ItemKrakenMagazine" SlotIndex="2"><Quantity Value="10" /></Item>
+    </Item>
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalNewPlayer">
+    <Spawn Id="KrakenMareBrutalHuman">
+      <Species Id="Human" />
+    </Spawn>
+    <Spawn Id="KrakenMareBrutalRobot">
+      <Species Id="Robot" />
+    </Spawn>
+    <Spawn Id="KrakenMareBrutalZrilian">
+      <Species Id="Zrilian" />
+    </Spawn>
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalHuman">
+    <Spawn Id="KrakenMareBrutalJumpsuit" />
+    <Item Id="ItemDuctTape" SlotIndex="1" />
+    <Item Id="ItemSpaceHelmet" SlotId="Helmet" />
+    <Item Id="ItemEvaSuit" SlotId="Suit">
+      <Item Id="ItemGasCanisterSmart" SlotId="AirTank">
+        <Name Key="SpawnDataOxygenCanister" />
+        <Color Id="White" />
+        <!-- At 10 C, 489.33356 moles in the stock 64 L canister give 18 MPa. -->
+        <Gas Type="Oxygen" Moles="489.33356" Celsius="10" />
+      </Item>
+      <Item Id="ItemGasFilterCarbonDioxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterCarbonDioxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterCarbonDioxide" SlotId="Filter" />
+      <Item Id="ItemGasCanisterEmpty" SlotId="WasteTank" />
+      <Item Id="ItemBatteryCellLarge" SlotId="LifeSupport">
+        <Charge State="Full" />
+      </Item>
+    </Item>
+    <Spawn Id="DefaultJetpack" />
+    <Spawn Id="KrakenMareBrutalToolbelt" />
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalRobot">
+    <Item Id="ItemBatteryCellLarge" SlotId="Battery">
+      <Charge State="Full" />
+    </Item>
+    <Spawn Id="DefaultJetpack" />
+    <Spawn Id="KrakenMareBrutalToolbelt" />
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalZrilian">
+    <Spawn Id="KrakenMareBrutalJumpsuit" />
+    <Item Id="ItemDuctTape" SlotIndex="1" />
+    <Item Id="ItemSpaceHelmet" SlotId="Helmet" />
+    <Item Id="ItemEvaSuit" SlotId="Suit">
+      <Item Id="ItemGasCanisterEmpty" SlotId="AirTank">
+        <Name Key="SpawnDataMethaneCanister" />
+        <Color Id="Red" />
+        <Gas Type="Volatiles" Moles="150" Celsius="20" />
+      </Item>
+      <Item Id="ItemGasFilterNitrousOxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterNitrousOxide" SlotId="Filter" />
+      <Item Id="ItemGasFilterNitrousOxide" SlotId="Filter" />
+      <Item Id="ItemGasCanisterEmpty" SlotId="WasteTank" />
+      <Item Id="ItemBatteryCellLarge" SlotId="LifeSupport">
+        <Charge State="Full" />
+      </Item>
+    </Item>
+    <Spawn Id="DefaultJetpack" />
+    <Spawn Id="KrakenMareBrutalToolbelt" />
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalToolbelt">
+    <Item Id="ItemToolBelt" SlotId="Belt">
+      <Item Id="ItemWrench" SlotId="Tool" />
+      <Item Id="ItemCrowbar" SlotId="Tool" />
+      <Item Id="ItemDrill" SlotId="Tool">
+        <Item Id="ItemBatteryCell" SlotId="Battery">
+          <Charge State="Full" />
+        </Item>
+      </Item>
+      <Item Id="ItemWireCutters" SlotId="Tool" />
+      <Item Id="ItemArcWelder" SlotId="Tool">
+        <Item Id="ItemBatteryCellLarge" SlotId="Battery">
+          <Charge State="Full" />
+        </Item>
+      </Item>
+      <Item Id="ItemScrewdriver" SlotId="Tool" />
+      <Item Id="ItemAngleGrinder" SlotId="Tool">
+        <Item Id="ItemBatteryCell" SlotId="Battery">
+          <Charge State="Full" />
+        </Item>
+      </Item>
+      <Item Id="ItemCableCoil" SlotId="Tool">
+        <Quantity Value="50" />
+      </Item>
+    </Item>
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalJumpsuit">
+    <Item Id="UniformOrangeJumpSuit" SlotId="Uniform">
+      <Item Id="ItemWaterBottle">
+        <Percent Value="100" />
+      </Item>
+      <Item Id="ItemCreditCard" SlotId="CreditCard">
+        <Quantity Value="200" />
+      </Item>
+    </Item>
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalLandingCapsule" StartScreenHeader="Landing Capsule">
+    <DynamicThing Id="LanderCapsuleSmall" ExpandInStartScreen="true">
+      <Name Key="SpawnDataLanderCapsule" />
+      <SpawnPosition Rule="Radial" />
+      <Gas Type="Oxygen" Moles="4.1" Celsius="20" />
+      <DynamicThing Id="LanderCapsuleSmallDoor" SlotIndex="0" HideInStartScreen="true">
+        <Name Key="SpawnDataCapsuleDoor" />
+      </DynamicThing>
+      <Spawn Id="WaterBottleBag" />
+      <Spawn Id="CerealBarBag" />
+      <Item Id="ItemWasteBagEmpty">
+        <Quantity Value="10" />
+      </Item>
+      <MovePlayer SlotIndex="1" />
+      <Interaction Type="Mode" Value="1">
+        <Delay Seconds="0" />
+      </Interaction>
+      <Interaction Type="Powered" Value="1">
+        <Delay Seconds="0" />
+      </Interaction>
+    </DynamicThing>
+  </Spawn>
+  <!-- Native insulated gas tank (790 L). The 2:1 hydrogen/oxygen fill
+       gives 8000 kPa at 20 C. Cooler gas loses pressure normally. -->
+  <Spawn Id="KrakenMareHydrogenFuelTank">
+    <DynamicThing Id="DynamicGasTankAdvanced">
+      <Color Id="Red" />
+      <Name Key="SpawnDataHydrogenFuelTank" />
+      <Gas Type="Hydrogen" Moles="1728.64172" Celsius="20" />
+      <Gas Type="Oxygen" Moles="864.32086" Celsius="20" />
+    </DynamicThing>
+  </Spawn>
+  <Spawn Id="KrakenMareLander">
+    <DynamicThing Id="LanderMkII" ExpandInStartScreen="true">
+      <SpawnPosition Rule="Radial" />
+      <Spawn Id="OxygenTankInsulated" />
+      <Spawn Id="OxygenTankInsulated" />
+      <Spawn Id="KrakenMareHydrogenFuelTank" />
+      <Spawn Id="WaterTankInsulated" />
+      <Spawn Id="ConstructionSuppliesVulcan" />
+      <Spawn Id="KrakenMareElectricalSupplies" />
+      <Spawn Id="AdvancedAirlockSuppliesVulcan" />
+      <Spawn Id="AtmosphericsSuppliesVulcan" />
+      <Spawn Id="KrakenMareSurvivalSupplies" />
+      <Spawn Id="KrakenMareHydroponicsSupplies" />
+      <Spawn Id="TradingSuppliesVulcan" />
+    </DynamicThing>
+  </Spawn>
+  <Spawn Id="KrakenMareCommunityLander">
+    <Spawn Id="KrakenMareLander" />
+  </Spawn>
+  <Spawn Id="KrakenMareFreeLander">
+    <DynamicThing Id="LanderMkII" ExpandInStartScreen="true">
+      <SpawnPosition Rule="Radial" />
+      <Spawn Id="OxygenTankInsulated" />
+      <Spawn Id="OxygenTankInsulated" />
+      <Spawn Id="KrakenMareHydrogenFuelTank" />
+      <Spawn Id="WaterTankInsulated" />
+      <Spawn Id="ConstructionSuppliesVulcan" />
+      <Spawn Id="KrakenMareElectricalSupplies" />
+      <Spawn Id="AdvancedAirlockSuppliesVulcan" />
+      <Spawn Id="AtmosphericsSuppliesVulcan" />
+      <Spawn Id="KrakenMareSurvivalSupplies" />
+      <Spawn Id="KrakenMareFreeHydroponicsSupplies" />
+      <Spawn Id="TradingSuppliesVulcan" />
+    </DynamicThing>
+  </Spawn>
+  <!-- Use a Titan-local package so other planets keep their original filters. -->
+  <Spawn Id="KrakenMareScrubber">
+    <Item Id="ItemPortablesPackage">
+      <Name Key="SpawnDataPortableScrubberPackage" />
+      <Item Id="ItemDynamicScrubber" />
+      <Item Id="ItemBatteryCell"><Charge State="Full" /></Item>
+      <Item Id="ItemGasFilterVolatiles" />
+      <Item Id="ItemGasFilterHydrogen" />
+    </Item>
+  </Spawn>
+  <Spawn Id="KrakenMareSurvivalSupplies">
+    <DynamicThing Id="CrateMkII">
+      <Name Key="SpawnDataSurvivalSupplies" />
+      <Color Id="Red" />
+      <Spawn Id="WaterBottlePackage" />
+      <Spawn Id="CerealBarBox" />
+      <Spawn Id="CerealBarBox" />
+      <Item Id="ItemBeacon">
+        <Item Id="ItemBatteryCell" SlotId="Battery"><Charge State="Full" /></Item>
+      </Item>
+      <Item Id="ItemReusableFireExtinguisher">
+        <Item Id="ItemLiquidCanisterEmpty">
+          <Name Key="SpawnDataLiquidCO2Canister" />
+          <Color Id="Gray" />
+          <Gas Type="LiquidCarbonDioxide" Litres="12" Celsius="-40" />
+        </Item>
+      </Item>
+      <Item Id="ItemFlagSmall"><Quantity Value="10" /></Item>
+      <Spawn Id="KrakenMareScrubber" />
+      <Spawn Id="ResidentialSuppliesPackage" />
+      <Spawn Id="MiningSuppliesPackage" />
+      <Spawn Id="PortableAcPackage" />
+    </DynamicThing>
+  </Spawn>
+  <!-- A sealed gas bottle lets robot crews establish a crop without human
+       suit waste. Keep the grow room separate from breathable quarters. -->
+  <Spawn Id="KrakenMareGrowGas">
+    <Item Id="ItemInsulatedCanisterPackage">
+      <Item Id="ItemGasCanisterEmpty">
+        <Name Key="KrakenMareGrowGasName" />
+        <Color Id="Gray" />
+        <!-- Standard 64 L bottle. At 20 C this gives 8000 kPa using R = 8.3144. -->
+        <Gas Type="CarbonDioxide" Moles="210.0628" Celsius="20" />
+      </Item>
+    </Item>
+  </Spawn>
+  <!-- These two items occupy the last two slots of an existing six-slot
+       package on Story starts only. Neither package is issued on respawn. -->
+  <Spawn Id="KrakenMareMissionComputer">
+    <Item Id="ItemKitComputer" />
+    <Item Id="ItemKrakenMissionBoard" />
+  </Spawn>
+  <Spawn Id="KrakenMareExpeditionSeeds">
+    <Item Id="ItemPortablesPackage">
+      <Name Value="Blackwater Seeds and Mission Computer" />
+      <Spawn Id="KrakenMareExpeditionSeedContents" />
+      <Spawn Id="KrakenMareMissionComputer" />
+    </Item>
+  </Spawn>
+  <Spawn Id="KrakenMareFreeExpeditionSeeds">
+    <Item Id="ItemPortablesPackage">
+      <Name Key="KrakenMareSeedPackageName" />
+      <Spawn Id="KrakenMareExpeditionSeedContents" />
+    </Item>
+  </Spawn>
+  <!-- SeedBag_Wheet is the game's wheat prefab. This package holds one
+       switchgrass stack. The second stack is loose in the green crate. -->
+  <Spawn Id="KrakenMareExpeditionSeedContents">
+    <Item Id="SeedBag_Switchgrass"><Quantity Value="5" /></Item>
+    <Item Id="SeedBag_Wheet"><Quantity Value="3" /></Item>
+    <Item Id="ItemBiomass"><Quantity Value="8" /></Item>
+    <Spawn Id="KrakenMareGrowGas" />
+  </Spawn>
+  <Spawn Id="KrakenMareStrandedSeeds">
+    <Item Id="ItemPortablesPackage">
+      <Name Value="Grow Light, Seeds and Biomass" />
+      <Item Id="SeedBag_Potato"><Quantity Value="3" /></Item>
+      <Item Id="SeedBag_Switchgrass"><Quantity Value="3" /></Item>
+      <Item Id="ItemBiomass"><Quantity Value="4" /></Item>
+      <!-- Printing a grow light requires steel. Break the dependency on
+           the first charcoal harvest, even if the reserve was spent. -->
+      <Item Id="ItemKitGrowLight"><Quantity Value="1" /></Item>
+      <Item Id="ItemHydroponicTray"><Quantity Value="2" /></Item>
+      <Spawn Id="KrakenMareGrowGas" />
+    </Item>
+  </Spawn>
+  <!-- Spawn beside the crate so the portable tank does not use an inventory slot. -->
+  <Spawn Id="KrakenMareStrandedOxygen">
+    <DynamicThing Id="DynamicGasTankAdvanced">
+      <SpawnPosition Rule="Radial" />
+      <Color Id="White" />
+      <Name Key="SpawnDataOxygenTank" />
+      <Gas Type="Oxygen" Moles="2917.08301" Celsius="20" />
+    </DynamicThing>
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalCrate">
+    <DynamicThing Id="DynamicCrate" ShowDeepStartScreenTooltip="true">
+      <SpawnPosition Rule="Radial" />
+      <Name Key="SpawnDataMinimumSupplies" />
+      <Color Id="Yellow" />
+      <Spawn Id="KrakenMareStrandedSupplies" />
+      <Spawn Id="KrakenMareBrutalPowerPackage" />
+    </DynamicThing>
+    <Spawn Id="KrakenMareStrandedOxygen" />
+    <Spawn Id="KrakenMareStrandedWreckage" />
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalFreeCrate">
+    <DynamicThing Id="DynamicCrate" ShowDeepStartScreenTooltip="true">
+      <SpawnPosition Rule="Radial" />
+      <Name Key="SpawnDataMinimumSupplies" />
+      <Color Id="Yellow" />
+      <Spawn Id="KrakenMareStrandedSupplies" />
+      <Spawn Id="KrakenMareFreePowerPackage" />
+    </DynamicThing>
+    <Spawn Id="KrakenMareStrandedOxygen" />
+    <Spawn Id="KrakenMareStrandedWreckage" />
+  </Spawn>
+  <!-- Eight slots here and the ninth for the selected power package. -->
+  <Spawn Id="KrakenMareStrandedSupplies">
+    <Item Id="ItemSteelFrames"><Quantity Value="30" /></Item>
+    <Item Id="ItemSteelSheets"><Quantity Value="50" /></Item>
+    <Spawn Id="WaterCanisterPackaged" />
+    <Item Id="CardboardBox">
+      <Name Key="KrakenMareBrutalHatchSuppliesName" />
+      <Item Id="ItemKitDoor"><Quantity Value="1" /></Item>
+      <Item Id="ItemIronSheets"><Quantity Value="1" /></Item>
+      <Item Id="ItemSteelSheets"><Quantity Value="10" /></Item>
+      <Item Id="ItemKitPipeUtilityLiquid" />
+      <Item Id="ItemKitPipeLiquid"><Quantity Value="4" /></Item>
+    </Item>
+    <Item Id="ItemActiveVent"><Quantity Value="1" /></Item>
+    <Spawn Id="ProductionPackage" />
+    <Spawn Id="WaterBottlePackage" />
+    <Spawn Id="KrakenMareStrandedSeeds" />
+  </Spawn>
+  <Spawn Id="KrakenMareStrandedWreckage">
+    <Item Id="ItemWreckageSteelPanel0" HideInStartScreen="true" />
+    <Item Id="ItemWreckageSteelPanel1" HideInStartScreen="true" />
+    <Item Id="ItemWreckageSteelPieceMedium" HideInStartScreen="true" />
+    <Item Id="ItemWreckageSteelFragmentMedium" HideInStartScreen="true" />
+    <Item Id="ItemWreckageArcFurnace" HideInStartScreen="true" />
+    <Item Id="ItemWreckageSteelStrip0" HideInStartScreen="true" />
+    <Item Id="ItemWreckageSteelStrip1" HideInStartScreen="true" />
+    <Item Id="ItemWreckageSolarPanelFragment" HideInStartScreen="true" />
+    <Item Id="ItemWreckageHalfSteelBumper" HideInStartScreen="true" />
+    <Item Id="ItemWreckageElevatorLevelFront1" HideInStartScreen="true" />
+    <Item Id="ItemWreckageCoalGenerator1" HideInStartScreen="true" />
+  </Spawn>
+  <Spawn Id="KrakenMareBrutalPowerPackage">
+    <Item Id="ItemPortablesPackage">
+      <Name Value="Wind Power and Mission Computer" />
+      <Spawn Id="KrakenMarePowerContents" />
+      <Spawn Id="KrakenMareMissionComputer" />
+    </Item>
+  </Spawn>
+  <Spawn Id="KrakenMareFreePowerPackage">
+    <Item Id="ItemPortablesPackage">
+      <Name Key="KrakenMareBrutalPowerPackageName" />
+      <Spawn Id="KrakenMarePowerContents" />
+    </Item>
+  </Spawn>
+  <Spawn Id="KrakenMarePowerContents">
+    <Item Id="ItemAreaPowerControl"><Quantity Value="1" /></Item>
+    <Item Id="ItemBatteryCell"><Charge State="Full" /></Item>
+    <Item Id="ItemBatteryChargerSmall" />
+    <Item Id="ItemKitUprightWindTurbine"><Quantity Value="2" /></Item>
+  </Spawn>
+  <Spawn Id="KrakenMareElectricalSupplies">
+    <DynamicThing Id="CrateMkII">
+      <Name Key="SpawnDataElectricalSupplies" />
+      <Color Id="Orange" />
+      <Item Id="ItemBatteryChargerSmall" />
+      <Item Id="ItemKitUprightWindTurbine">
+        <Quantity Value="3" />
+      </Item>
+      <Item Id="ItemKitWeatherStation" />
+      <Item Id="ItemKitSecurityPrinter" />
+      <Item Id="ItemCableCoil">
+        <Quantity Value="50" />
+      </Item>
+      <Item Id="ItemAreaPowerControl">
+        <Quantity Value="2" />
+      </Item>
+      <Item Id="ItemBatteryCellLarge">
+        <Charge State="Full" />
+      </Item>
+      <Item Id="ItemBatteryCellLarge">
+        <Charge State="Full" />
+      </Item>
+      <Spawn Id="PortableGeneratorPackage" />
+    </DynamicThing>
+  </Spawn>
+  <Spawn Id="KrakenMareHydroponicsSupplies">
+    <DynamicThing Id="CrateMkII">
+      <Name Key="SpawnDataHydroponicsSupplies" />
+      <Color Id="Green" />
+      <Spawn Id="KrakenMareExpeditionSeeds" />
+      <Spawn Id="KrakenMareHydroponicsEquipment" />
+    </DynamicThing>
+  </Spawn>
+  <Spawn Id="KrakenMareFreeHydroponicsSupplies">
+    <DynamicThing Id="CrateMkII">
+      <Name Key="SpawnDataHydroponicsSupplies" />
+      <Color Id="Green" />
+      <Spawn Id="KrakenMareFreeExpeditionSeeds" />
+      <Spawn Id="KrakenMareHydroponicsEquipment" />
+    </DynamicThing>
+  </Spawn>
+  <Spawn Id="KrakenMareHydroponicsEquipment">
+    <Item Id="SeedBag_Switchgrass"><Quantity Value="5" /></Item>
+    <Item Id="ItemKitGrowLight" />
+    <Item Id="ItemHydroponicTray"><Quantity Value="5" /></Item>
+    <Item Id="ItemHydroponicTray"><Quantity Value="5" /></Item>
+    <Item Id="ItemKitPipeUtilityLiquid"><Quantity Value="1" /></Item>
+    <Item Id="ItemKitPipeLiquid"><Quantity Value="20" /></Item>
+    <Spawn Id="WaterCanisterPackaged" />
+    <Item Id="ItemKitPortablesConnector"><Quantity Value="2" /></Item>
+    <Item Id="ItemKitWaterBottleFiller"><Quantity Value="1" /></Item>
+  </Spawn>
+</GameData>

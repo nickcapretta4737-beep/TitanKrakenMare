@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <ToolManufactoryRecipes>
+    <RecipeData>
+      <PrefabName>ItemKrakenBandage</PrefabName>
+      <Recipe>
+        <Time>4</Time>
+        <Energy>400</Energy>
+        <Silicon>1</Silicon>
+      </Recipe>
+      <RecipeTier>TierOne</RecipeTier>
+    </RecipeData>
+  </ToolManufactoryRecipes>
+  <RecycleRecipes>
+    <RecipeData>
+      <PrefabName>ItemKrakenBandage</PrefabName>
+      <Recipe><Silicon>0.25</Silicon></Recipe>
+    </RecipeData>
+  </RecycleRecipes>
+</GameData>

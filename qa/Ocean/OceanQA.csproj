@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <OutputType>Exe</OutputType>
+  <TargetFramework>net10.0</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <NuGetAudit>false</NuGetAudit>
+  <GamePath>$(MSBuildProgramFiles32)\Steam\steamapps\common\Stationeers</GamePath>
+  <Managed>$(GamePath)\rocketstation_Data\Managed</Managed>
+  <NoWarn>CS0649</NoWarn>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Include="../../runtime/Inundation.cs;../../runtime/SeaTerrain.cs"/>
+  <Compile Include="../../runtime/VisualWaterView.cs;../../runtime/SeaBasin.Generated.cs"/>
+  
+  <Compile Include="../Flow/Sample.cs;../../runtime/JetpackOcean.cs;../../runtime/SlowSink.cs"/>
+  <Reference Include="$(Managed)\Assembly-CSharp.dll"/>
+  <Reference Include="$(Managed)\UnityEngine.CoreModule.dll"/>
+  <Reference Include="$(Managed)\UnityEngine.PhysicsModule.dll"/>
+  <Reference Include="$(GamePath)\BepInEx\core\0Harmony.dll"/>
+</ItemGroup>
+</Project>
+
+
+
